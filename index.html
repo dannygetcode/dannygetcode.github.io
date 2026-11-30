@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daniel Barragán · Economista que escribe software</title>
+  <meta name="description" content="Economista y estudiante de Ingeniería de Software. Cuatro proyectos de datos contados como casos: problema, datos, método, resultado y lo que aprendí.">
+  <meta property="og:title" content="Daniel Barragán · Economista que escribe software">
+  <meta property="og:description" content="Proyectos de datos, econometría y software contados como casos de estudio.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#F5F2EA">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#proyectos">Saltar a los proyectos</a>
+
+  <header class="nav">
+    <a class="brand" href="#inicio" aria-label="Inicio">
+      <span class="brand-mark" aria-hidden="true"></span>
+      Daniel Barragán
+    </a>
+    <nav aria-label="Secciones">
+      <a href="#proyectos">Proyectos</a>
+      <a href="#como-trabajo">Cómo trabajo</a>
+      <a href="#fuera">Fuera del teclado</a>
+      <a href="#contacto" class="nav-cta">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="inicio" class="hero" data-mascot="hero">
+      <div class="hero-text">
+        <p class="kicker reveal">Economista · Ingeniería de Software · Datos</p>
+        <h1 class="reveal">Economista que<br><em>escribe software.</em></h1>
+        <p class="lead reveal">Construyo sistemas de datos completos: el esquema, la tubería, la estadística y la pantalla donde alguien decide con el resultado. Abajo hay cuatro proyectos contados como casos, con el problema, los datos, el método, lo que salió y lo que aprendí.</p>
+        <div class="hero-ctas reveal">
+          <a class="btn btn-primary" href="#proyectos">Ver los casos</a>
+          <a class="btn btn-ghost" href="https://github.com/dannygetcode" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+
+      <figure class="game-card reveal" aria-labelledby="game-cap">
+        <div class="game-top">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="game-title">lula_sale_a_trotar.exe</span>
+          <span class="game-best" id="game-best">récord 0 m</span>
+        </div>
+        <canvas id="game" tabindex="0" aria-label="Minijuego: Lula, una yorkie, trota y salta bugs y nubes de PM10. Pulsa espacio o toca para saltar."></canvas>
+        <figcaption id="game-cap">
+          <kbd>Espacio</kbd> o toque para saltar. Esquiva bugs y nubes de PM10, recoge huesos.
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- NÚMEROS -->
+    <section class="strip" aria-label="En cifras">
+      <div class="strip-item reveal"><strong data-count="2">0</strong><span>carreras: Economía (UPTC) e Ingeniería de Software (UMB)</span></div>
+      <div class="strip-item reveal"><strong data-count="701">0</strong><span>pruebas en verde en el motor de informes del CIUMB</span></div>
+      <div class="strip-item reveal"><strong data-count="9326">0</strong><span>hogares del DANE en el modelo de crédito hipotecario</span></div>
+      <div class="strip-item reveal"><strong data-count="1.8" data-decimals="1" data-suffix=" M">0</strong><span>filas del IDEAM revisadas antes de modelar el PM10</span></div>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section id="proyectos" class="section">
+      <header class="section-head reveal">
+        <p class="kicker">Casos de estudio</p>
+        <h2>Cuatro proyectos, contados de principio a fin</h2>
+        <p class="section-sub">El código está en GitHub. Aquí va lo que no cabe en un repositorio: por qué existe cada proyecto y qué decisiones lo sostienen.</p>
+      </header>
+
+      <!-- CASO 1 -->
+      <article class="case" id="caso-hipotecario" data-mascot="hipotecario">
+        <div class="case-body reveal">
+          <p class="case-tag"><span class="pill pill-clay">Econometría</span> Monografía de Economía · UPTC</p>
+          <h3>¿Quién consigue crédito para su vivienda en Colombia?</h3>
+          <dl class="case-steps">
+            <div><dt>Problema</dt><dd>Saber qué rasgos de un hogar se asocian con tener un crédito hipotecario activo, y qué cambió entre 2019 y 2024.</dd></div>
+            <div><dt>Datos</dt><dd>Encuesta Nacional de Calidad de Vida del DANE, 2019 y 2024, con factor de expansión. 5.058 y 4.268 hogares de Bogotá y las cabeceras de Boyacá, Tolima y Meta.</dd></div>
+            <div><dt>Método</dt><dd>Logit ponderado con errores robustos, Probit como prueba de robustez y efectos marginales promedio.</dd></div>
+            <div><dt>Resultado</dt><dd>Que el jefe de hogar tenga educación superior sube la probabilidad cerca de <b>4,4 puntos</b> en 2019 y <b>4,9</b> en 2024 (p &lt; 0,01). El ingreso laboral <b>no fue significativo</b> en ninguno de los dos años. Es asociación, no causalidad.</dd></div>
+            <div><dt>Aprendí</dt><dd>Un modelo que se queda en una tabla de Stata no lo lee nadie. Por eso lo convertí en un simulador que cualquiera puede mover.</dd></div>
+          </dl>
+          <p class="case-links">
+            <a href="https://dannygetcode.github.io/simulador-hipotecario/" target="_blank" rel="noopener">Simulador completo en 3D →</a>
+            <a href="https://github.com/dannygetcode/simulador-hipotecario" target="_blank" rel="noopener">Código</a>
+          </p>
+        </div>
+
+        <div class="case-visual reveal">
+          <div class="widget" id="logit">
+            <div class="widget-head">
+              <span>Pruébalo con los coeficientes reales</span>
+              <div class="seg" role="group" aria-label="Año del modelo">
+                <button type="button" data-year="2019">2019</button>
+                <button type="button" data-year="2024" class="on">2024</button>
+              </div>
+            </div>
+            <label class="field">Territorio
+              <select id="lg-terr">
+                <option value="bogota">Bogotá D.C.</option>
+                <option value="boyaca">Cabecera de Boyacá</option>
+                <option value="tolima">Cabecera de Tolima</option>
+                <option value="meta">Cabecera del Meta</option>
+              </select>
+            </label>
+            <label class="field"><span>Edad del jefe de hogar: <b id="lg-edad-v">40</b> años</span>
+              <input type="range" id="lg-edad" min="20" max="80" value="40">
+            </label>
+            <div class="toggles">
+              <label class="switch"><input type="checkbox" id="lg-edu"><span></span> Educación superior</label>
+              <label class="switch"><input type="checkbox" id="lg-formal"><span></span> Empleo formal con contrato</label>
+            </div>
+            <div class="logit-out">
+              <div class="waffle" id="lg-waffle" aria-hidden="true"></div>
+              <div>
+                <p class="big" id="lg-p">0 %</p>
+                <p class="muted" id="lg-txt">probabilidad estimada de tener crédito hipotecario activo</p>
+              </div>
+            </div>
+            <p class="fine">Ingreso fijo en la media del territorio. Coeficientes de la Tabla 9.1 de la monografía. De cada 100 hogares con este perfil, los puntos rellenos son los que tendrían crédito según el modelo.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- CASO 2 -->
+      <article class="case case-flip" id="caso-motor" data-mascot="motor">
+        <div class="case-body reveal">
+          <p class="case-tag"><span class="pill pill-blue">Datos + IA</span> Práctica empresarial · CIUMB, Universidad Manuela Beltrán</p>
+          <h3>Informes con IA en los que ninguna cifra la inventa la IA</h3>
+          <dl class="case-steps">
+            <div><dt>Problema</dt><dd>El centro de investigaciones quería pedir informes escribiendo una pregunta. El riesgo era que un modelo de lenguaje inventara una cifra y esa cifra terminara en un documento oficial.</dd></div>
+            <div><dt>Datos</dt><dd>La base del sistema del CIUMB, leída con vistas de solo lectura, seudonimizada en un ETL nocturno y organizada en un datawarehouse.</dd></div>
+            <div><dt>Método</dt><dd>La IA traduce la pregunta a una especificación JSON y redacta. Las cifras las calcula un motor estadístico (pandas, SciPy, statsmodels, scikit-learn) sobre SQL parametrizado con lista blanca. Un validador compara cada número del texto con lo calculado.</dd></div>
+            <div><dt>Resultado</dt><dd>Informes en PDF, DOCX, XLSX, HTML y CSV. Los 10 prompts de aceptación pasan de punta a punta y hay <b>701 pruebas</b> en verde. Si la IA se cae, el informe sale igual con un texto de plantilla.</dd></div>
+            <div><dt>Aprendí</dt><dd>A darle a la IA el trabajo que hace bien, entender y redactar, y quitarle el que no puede garantizar: los números.</dd></div>
+          </dl>
+          <p class="case-links">
+            <a href="https://github.com/dannygetcode/Motor_Estadistico_Capa_Analitica_CIUMB" target="_blank" rel="noopener">Repositorio →</a>
+            <a href="https://github.com/dannygetcode/Motor_Estadistico_Capa_Analitica_CIUMB/tree/main/src/ciumb_analitica/motor" target="_blank" rel="noopener">Motor estadístico</a>
+          </p>
+        </div>
+
+        <div class="case-visual reveal">
+          <div class="widget pipeline" id="pipeline">
+            <div class="widget-head"><span>Recorrido de una solicitud</span><span class="tag-mini">ejemplo</span></div>
+            <ol class="pipe-steps">
+              <li>Pregunta libre</li>
+              <li>Especificación JSON</li>
+              <li>SQL de solo lectura</li>
+              <li>Motor estadístico</li>
+              <li>Redacción + validador</li>
+            </ol>
+            <div class="pipe-screen">
+              <p class="pipe-q">«¿Cuánto varió la facturación de consultorías entre 2025 y 2026?»</p>
+              <p class="pipe-a" id="pipe-a"></p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CASO 3 -->
+      <article class="case" id="caso-pm10" data-mascot="pm10">
+        <div class="case-body reveal">
+          <p class="case-tag"><span class="pill pill-green">Pronóstico</span> Trabajo de grado · Ingeniería de Software · en curso</p>
+          <h3>Vigilar el aire del corredor industrial Sogamoso–Nobsa</h3>
+          <dl class="case-steps">
+            <div><dt>Problema</dt><dd>El corredor concentra cementeras, caleras y siderurgia. La Resolución 2254 de 2017 define niveles de prevención, alerta y emergencia por PM10, pero declararlos a tiempo exige validar datos horarios de varias estaciones.</dd></div>
+            <div><dt>Datos</dt><dd>Datos abiertos del IDEAM 2020–2024: 1,8 millones de filas de cinco estaciones de Corpoboyacá. La completitud de PM10 va del 53 % al 95 % según estación y año, y eso condiciona el diseño.</dd></div>
+            <div><dt>Método</dt><dd>Siete servicios con contrato OpenAPI propio en tres contenedores. Un simulador reproduce el histórico con un reloj virtual e inyecta fallas. El pronóstico a 24 horas sale con intervalo de predicción.</dd></div>
+            <div><dt>Estado</dt><dd>Perfil de calidad de datos, backlog de 60 historias, tres ADR y el esquema en PostgreSQL 16, donde un disparador impide modificar el dato crudo. Ahora: el reloj virtual y la ingesta.</dd></div>
+            <div><dt>Aprendí</dt><dd>Una estación móvil tenía coordenadas en Tunja. Perfilar los datos antes de modelar evitó entrenar con aire de otra ciudad.</dd></div>
+          </dl>
+          <p class="case-links">
+            <a href="https://github.com/dannygetcode/Trabajo_de_Grado_Vigilancia_PM10_Sogamoso_Nobsa" target="_blank" rel="noopener">Repositorio →</a>
+          </p>
+        </div>
+
+        <div class="case-visual reveal">
+          <div class="widget" id="pm10">
+            <div class="widget-head"><span>De la lectura horaria al nivel normativo</span><span class="tag-mini">serie ilustrativa</span></div>
+            <svg id="pm10-svg" viewBox="0 0 520 280" role="img" aria-label="Gráfico ilustrativo: lecturas horarias de PM10 y su promedio móvil de 24 horas frente al límite de 75 microgramos y al nivel de prevención de 155."></svg>
+            <div class="legend">
+              <span><i class="lg-hour"></i>Lectura horaria</span>
+              <span><i class="lg-avg"></i>Promedio móvil 24 h</span>
+              <span><i class="lg-lim"></i>Límite 24 h (75 µg/m³)</span>
+            </div>
+            <p class="fine">Datos simulados para mostrar el cálculo. Los niveles vienen de la Res. 2254 de 2017.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- CASO 4 -->
+      <article class="case case-flip" id="caso-chat" data-mascot="chat">
+        <div class="case-body reveal">
+          <p class="case-tag"><span class="pill pill-clay">RAG</span> Hackathon 2024, reconstruido como producto</p>
+          <h3>Un asistente ciudadano que dice «no sé» cuando no sabe</h3>
+          <dl class="case-steps">
+            <div><dt>Problema</dt><dd>La gente le pregunta a la alcaldía por trámites, impuestos y movilidad. Un chatbot que invente un requisito hace más daño que no tener chatbot.</dd></div>
+            <div><dt>Datos</dt><dd>Los documentos que carga la alcaldía en PDF, Markdown o texto, cortados por sección para que las tablas lleguen completas.</dd></div>
+            <div><dt>Método</dt><dd>RAG con embeddings locales multilingües y pgvector. Descarta fragmentos con similitud menor a 0,25 o por debajo del 80 % del mejor, dos umbrales calibrados con datos. El modelo se cambia con una variable de entorno.</dd></div>
+            <div><dt>Resultado</dt><dd>Cada respuesta numera sus fuentes. Si ninguna pasa el filtro, contesta que no tiene la información <b>sin llamar al modelo</b>. Funciona gratis de punta a punta, incluso sin modelo de lenguaje.</dd></div>
+            <div><dt>Aprendí</dt><dd>Nació como un prototipo en Streamlit. Al rehacerlo vi que lo difícil del RAG es decidir cuándo no responder.</dd></div>
+          </dl>
+          <p class="case-links">
+            <a href="https://github.com/dannygetcode/ChatBot" target="_blank" rel="noopener">Repositorio →</a>
+          </p>
+        </div>
+
+        <div class="case-visual reveal">
+          <div class="widget chat" id="chat">
+            <div class="widget-head"><span>MikhailAI</span><span class="tag-mini">conversación de ejemplo</span></div>
+            <div class="chat-log" id="chat-log" aria-live="off"></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- CÓMO TRABAJO -->
+    <section id="como-trabajo" class="section section-tint" data-mascot="trabajo">
+      <header class="section-head reveal">
+        <p class="kicker">Cómo trabajo</p>
+        <h2>Lo aburrido que mantiene vivo un sistema</h2>
+      </header>
+      <div class="grid-4">
+        <div class="principle reveal"><span class="num">01</span><h4>Cada cifra tiene origen</h4><p>Si un número aparece en pantalla o en un informe, puedo decir de qué tabla y de qué cálculo salió.</p></div>
+        <div class="principle reveal"><span class="num">02</span><h4>Pruebas contra lo real</h4><p>Las pruebas de integración corren contra PostgreSQL de verdad con Testcontainers, y la CI las ejecuta en cada push.</p></div>
+        <div class="principle reveal"><span class="num">03</span><h4>Decisiones por escrito</h4><p>Los proyectos grandes llevan ADR. Quien llegue después puede leer por qué el sistema es como es.</p></div>
+        <div class="principle reveal"><span class="num">04</span><h4>Pronósticos con su duda</h4><p>Un pronóstico sale con intervalo de predicción y métricas de backtest. Lo simulado nunca se mezcla con lo medido.</p></div>
+      </div>
+    </section>
+
+    <!-- OTROS -->
+    <section class="section" data-mascot="otros">
+      <header class="section-head reveal">
+        <p class="kicker">También construí</p>
+        <h2>Otros proyectos</h2>
+      </header>
+      <div class="grid-3">
+        <a class="mini reveal" href="https://github.com/dannygetcode/App_Mercado" target="_blank" rel="noopener">
+          <h4>Mercado</h4><p>App Android para llevar el total del mercado contra un presupuesto. Lee precios con OCR en el dispositivo y no pide permiso de internet.</p><span class="stack">Kotlin · Compose · SQLCipher · ML Kit</span></a>
+        <a class="mini reveal" href="https://github.com/dannygetcode/parqueadero-sistema" target="_blank" rel="noopener">
+          <h4>Sistema de parqueadero</h4><p>API, panel web y app móvil para gestionar un parqueadero real.</p><span class="stack">Spring Boot · Next.js · Kotlin</span></a>
+        <a class="mini reveal" href="https://github.com/dannygetcode/Desgrabadora" target="_blank" rel="noopener">
+          <h4>Desgrabadora</h4><p>Transcribe audio y video a texto y subtítulos en tu propio equipo, sin subir nada.</p><span class="stack">Python · faster-whisper</span></a>
+        <a class="mini reveal" href="https://github.com/dannygetcode/Sitio-Web" target="_blank" rel="noopener">
+          <h4>Tienda de prendas de lana</h4><p>Tienda en línea con panel de administración, pedidos transaccionales y pruebas E2E.</p><span class="stack">NestJS · PostgreSQL · Next.js</span></a>
+        <a class="mini reveal" href="https://github.com/dannygetcode/instituto-horizonte" target="_blank" rel="noopener">
+          <h4>Instituto Horizonte</h4><p>Sitio web y gestión académica con autenticación JWT.</p><span class="stack">React · Vite · Spring Boot</span></a>
+        <div class="mini reveal">
+          <h4>Mariposario 3D</h4><p>Un mundo en Unity para aprender cómo se arma una escena 3D desde cero.</p><span class="stack">Unity · C#</span></div>
+      </div>
+    </section>
+
+    <!-- FUERA DEL TECLADO -->
+    <section id="fuera" class="section section-tint" data-mascot="fuera">
+      <header class="section-head reveal">
+        <p class="kicker">Fuera del teclado</p>
+        <h2>Lo que hago cuando no estoy programando</h2>
+      </header>
+      <div class="life">
+        <div class="life-card life-dogs reveal">
+          <canvas id="dogs" width="320" height="120" aria-label="Dibujo pixelado de Lula y Maya, dos yorkies"></canvas>
+          <h4>Lula y Maya</h4>
+          <p>Tengo dos yorkies. Lula es la que corre en el juego de arriba. Ellas me dieron un proyecto: el <b>Traductor Yorkie</b>, una app que estoy diseñando para detectar ladridos y estimar si el perro está tranquilo o activo, y que dice «no lo tengo claro» cuando no lo tiene. Traducir ladridos a frases no entra: no hay evidencia de que se pueda.</p>
+        </div>
+        <div class="life-card reveal">
+          <canvas class="life-icon" data-sprite="SHOE" width="48" height="48" aria-hidden="true"></canvas>
+          <h4>Trotar</h4>
+          <p>Troto. Por eso el juego es una carrera y el marcador va en metros.</p>
+        </div>
+        <div class="life-card reveal">
+          <canvas class="life-icon" data-sprite="BOOK" width="48" height="48" aria-hidden="true"></canvas>
+          <h4>Aprender</h4>
+          <p>Estudié Economía y ahora Ingeniería de Software porque quería construir yo mismo las herramientas que usaba para analizar datos.</p>
+        </div>
+        <div class="life-card reveal">
+          <canvas class="life-icon" data-sprite="PAD" width="48" height="48" aria-hidden="true"></canvas>
+          <h4>Jugar</h4>
+          <p>Juego videojuegos, y de ahí salió la curiosidad por Unity y el mariposario 3D.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="section contact" data-mascot="contacto">
+      <div class="reveal">
+        <p class="kicker">Contacto</p>
+        <h2>¿Tienes un problema con datos?</h2>
+        <p class="section-sub">Busco trabajo en datos, analítica y backend. Escríbeme por LinkedIn o revisa el código en GitHub.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="https://www.linkedin.com/in/daniel-chia-data" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-ghost" href="https://github.com/dannygetcode" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Daniel Fernando Barragán Chía · HTML, CSS y JavaScript sin frameworks · Lula aparece con permiso.</p>
+  </footer>
+
+  <!-- Mascota flotante -->
+  <div class="buddy" id="buddy">
+    <div class="buddy-bubble" id="buddy-bubble" role="status" aria-live="polite">¡Hola! Soy Lula.</div>
+    <canvas id="buddy-canvas" width="80" height="56" title="Lula" aria-label="Lula, la mascota del sitio. Haz clic para saludarla." role="button" tabindex="0"></canvas>
+  </div>
+
+  <script src="js/sprites.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
