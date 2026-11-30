@@ -5,7 +5,7 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
   const sleep = ms => new Promise(r => setTimeout(r, ms));
-  const fmt = (n, d = 0) => n.toLocaleString("es-CO", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const t = window.t, fmt = window.fmtNum;
 
   // Ejecuta fn cada vez que el elemento entra en pantalla (o una sola vez).
   function onView(el, fn, { once = false, threshold = 0.35 } = {}) {
@@ -44,7 +44,9 @@
   };
   const LOG_ING = { 2019: { bogota: 13.76, boyaca: 13.01, tolima: 13.57, meta: 13.72 }, 2024: { bogota: 13.76, boyaca: 13.72, tolima: 14.12, meta: 14.19 } };
   const TASA = { 2019: { bogota: 0.092, boyaca: 0.077, tolima: 0.074, meta: 0.032 }, 2024: { bogota: 0.076, boyaca: 0.03, tolima: 0.055, meta: 0.045 } };
-  const NOMBRE = { bogota: "Bogotá", boyaca: "la cabecera de Boyacá", tolima: "la cabecera de Tolima", meta: "la cabecera del Meta" };
+  const NOMBRE = t(
+    { bogota: "Bogotá", boyaca: "la cabecera de Boyacá", tolima: "la cabecera de Tolima", meta: "la cabecera del Meta" },
+    { bogota: "Bogotá", boyaca: "urban Boyacá", tolima: "urban Tolima", meta: "urban Meta" });
 
   const lg = $("#logit");
   if (lg) {
@@ -68,14 +70,16 @@
         c.style.transitionDelay = reduced ? "0ms" : Math.abs(i - n) * 6 + "ms";
         c.classList.toggle("on", i < n);
       });
-      $("#lg-txt").textContent = `probabilidad estimada de tener crédito hipotecario activo. Tasa observada en ${NOMBRE[terr]} (${year}): ${fmt(TASA[year][terr] * 100, 1)} %.`;
+      $("#lg-txt").textContent = t(
+        `probabilidad estimada de tener crédito hipotecario activo. Tasa observada en ${NOMBRE[terr]} (${year}): ${fmt(TASA[year][terr] * 100, 1)} %.`,
+        `estimated probability of holding an active mortgage. Observed rate in ${NOMBRE[terr]} (${year}): ${fmt(TASA[year][terr] * 100, 1)}%.`);
     }
     function animateNumber(target) {
       const from = shown, t0 = performance.now(), el = $("#lg-p");
       (function step(now) {
         const k = reduced ? 1 : Math.min(1, (now - t0) / 450);
         shown = from + (target - from) * (1 - Math.pow(1 - k, 3));
-        el.textContent = fmt(shown, 1) + " %";
+        el.textContent = fmt(shown, 1) + t(" %", "%");
         if (k < 1) requestAnimationFrame(step);
       })(t0);
     }
@@ -105,10 +109,12 @@
           if (i < steps.length - 1) steps[i].classList.replace("on", "done");
         }
         if (!inView) break;
-        out.innerHTML = 'La facturación de consultorías creció <span class="num-bad">21 %</span> entre 2025 y 2026.';
+        out.innerHTML = t('La facturación de consultorías creció <span class="num-bad">21 %</span> entre 2025 y 2026.', 'Consulting revenue grew <span class="num-bad">21%</span> from 2025 to 2026.');
         await sleep(1300);
-        out.innerHTML = 'La facturación de consultorías creció <span class="num-ok">18,4 %</span> entre 2025 y 2026.'
-          + '<span class="pipe-note">validador: «21 %» no coincide con el contrato de datos → texto regenerado</span>';
+        out.innerHTML = t('La facturación de consultorías creció <span class="num-ok">18,4 %</span> entre 2025 y 2026.'
+          + '<span class="pipe-note">validador: «21 %» no coincide con el contrato de datos → texto regenerado</span>',
+          'Consulting revenue grew <span class="num-ok">18.4%</span> from 2025 to 2026.'
+          + '<span class="pipe-note">validator: "21%" does not match the data contract → text regenerated</span>');
         steps[steps.length - 1].classList.replace("on", "done");
         await sleep(4200);
       }
@@ -140,12 +146,12 @@
     const x = i => L + (i / (HRS - 1)) * (R - L);
     const y = v => B - (v / YMAX) * (B - T);
     el("rect", { x: L, y: y(YMAX), width: R - L, height: y(155) - y(YMAX), class: "band-prev" });
-    el("text", { x: R - 4, y: y(155) - 6, "text-anchor": "end" }).textContent = "prevención ≥ 155";
+    el("text", { x: R - 4, y: y(155) - 6, "text-anchor": "end" }).textContent = t("prevención ≥ 155", "prevention ≥ 155");
     [0, 50, 100, 150, 200].forEach(v => {
       el("line", { x1: L, x2: R, y1: y(v), y2: y(v), class: "grid" });
       el("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end" }).textContent = v;
     });
-    for (let d = 0; d <= 8; d++) el("text", { x: L + d * 24 / (HRS - 1) * (R - L), y: B + 18, "text-anchor": "middle" }).textContent = d < 8 ? "día " + (d + 1) : "";
+    for (let d = 0; d <= 8; d++) el("text", { x: L + d * 24 / (HRS - 1) * (R - L), y: B + 18, "text-anchor": "middle" }).textContent = d < 8 ? t("día ", "day ") + (d + 1) : "";
     const path = arr => arr.map((v, i) => v == null ? null : `${x(i).toFixed(1)},${y(v).toFixed(1)}`).filter(Boolean).map((p, i) => (i ? "L" : "M") + p).join("");
     const pHour = el("path", { d: path(hourly), class: "hour" });
     el("line", { x1: L, x2: R, y1: y(75), y2: y(75), class: "lim" });
@@ -171,12 +177,12 @@
         dot.setAttribute("cx", pt.x); dot.setAttribute("cy", pt.y);
         const xi = (pt.x - L) / (R - L) * (HRS - 1);
         if (firstOver > 0 && xi >= firstOver && !flag.textContent) {
-          flag.textContent = "supera 75 → evaluar nivel";
+          flag.textContent = t("supera 75 → evaluar nivel", "above 75 → assess level");
           flag.setAttribute("x", Math.min(pt.x + 8, R - 170)); flag.setAttribute("y", pt.y - 14);
         }
         if (k < 1) raf = requestAnimationFrame(step);
         else {
-          flag.textContent = `máx. promedio 24 h: ${fmt(maxAvg, 0)} µg/m³`;
+          flag.textContent = t(`máx. promedio 24 h: ${fmt(maxAvg, 0)} µg/m³`, `max 24 h average: ${fmt(maxAvg, 0)} µg/m³`);
           flag.setAttribute("x", R - 230); flag.setAttribute("y", y(maxAvg) - 12);
         }
       })(t0);
@@ -187,12 +193,19 @@
   // ---------- Caso 4: chat que no inventa ----------
   const log = $("#chat-log");
   if (log) {
-    const SCRIPT = [
+    const SCRIPT_ES = [
       { who: "user", html: "¿Qué necesito para pagar el impuesto predial?" },
       { who: "bot", html: 'Necesitas la cédula catastral del predio o el número de la factura<span class="cite">1</span>. Si pagas antes de la fecha del calendario tributario tienes descuento<span class="cite">2</span>.', sources: ["1 · Guía del predial §2", "2 · Calendario tributario §1"] },
       { who: "user", html: "¿Quién gana el partido del domingo?" },
       { who: "bot", nope: true, html: "No tengo esa información en los documentos de la alcaldía. Para otros temas puedes usar la línea de atención ciudadana.", sources: ["sin fuentes · no se llamó al modelo"] },
     ];
+    const SCRIPT_EN = [
+      { who: "user", html: "What do I need to pay my property tax?" },
+      { who: "bot", html: "You need the property&#39;s cadastral ID or the bill number<span class=\"cite\">1</span>. Paying before the date in the tax calendar gets you a discount<span class=\"cite\">2</span>.", sources: ["1 · Property tax guide §2", "2 · Tax calendar §1"] },
+      { who: "user", html: "Who wins Sunday&#39;s match?" },
+      { who: "bot", nope: true, html: "I don&#39;t have that information in the city&#39;s documents. For other topics you can use the citizen help line.", sources: ["no sources · model not called"] },
+    ];
+    const SCRIPT = t(SCRIPT_ES, SCRIPT_EN);
     let running = false, inView = false;
     function bubble(m) {
       const d = document.createElement("div");
@@ -275,9 +288,22 @@
   if (buddy) {
     const ctx = buddy.getContext("2d");
     const pal = palette();
-    let t = 0, hideTimer = null, current = "";
-    const LINES = {
-      hero: "¡Hola! Soy Lula. Pulsa espacio y salimos a trotar.",
+    let frameN = 0, hideTimer = null, current = "";
+    const LINES_EN = {
+      hero: "Hi! I'm Lula. Press space and Maya and I will go for a run.",
+      hipotecario: "Move the age slider: in the model it matters more than income.",
+      motor: "Here the AI writes, but every number comes from the engine.",
+      pm10: "One station claimed to be in Tunja. Daniel caught it in time.",
+      chat: "If it doesn't know, it says so. Same as me with the ball.",
+      trabajo: "The boring parts get done well too.",
+      ia: "No jokes here: every figure has a source.",
+      otros: "More projects. Daniel doesn't sit still.",
+      fuera: "That's me! The one next to me is Maya.",
+      contacto: "Write to him. I'll guard the house.",
+    };
+    const LINES_ES = {
+      hero: "¡Hola! Soy Lula. Pulsa espacio y salimos a trotar con Maya.",
+      ia: "Aquí no hay chistes: cada cifra tiene su fuente.",
       hipotecario: "Mueve la edad: en el modelo pesa más que el ingreso. Curioso, ¿no?",
       motor: "Aquí la IA redacta, pero cada número lo pone el motor.",
       pm10: "Una estación decía estar en Tunja. Daniel la pilló a tiempo.",
@@ -287,7 +313,8 @@
       fuera: "¡Esa soy yo! La de al lado es Maya.",
       contacto: "Escríbele. Yo cuido la casa.",
     };
-    const BARKS = ["¡Guau!", "¡Guau guau!", "¿Jugamos?", "Arf. Eso es un sí.", "*mueve la cola*"];
+    const LINES = t(LINES_ES, LINES_EN);
+    const BARKS = t(["¡Guau!", "¡Guau guau!", "¿Jugamos?", "Arf. Eso es un sí.", "*mueve la cola*"], ["Woof!", "Woof woof!", "Wanna play?", "Arf. That's a yes.", "*wags tail*"]);
     function say(text, ms = 5200) {
       bubbleEl.textContent = text;
       bubbleEl.classList.add("show");
@@ -297,12 +324,12 @@
     function paint() {
       ctx.clearRect(0, 0, 80, 56);
       let rows = S.LULA_STAND;
-      if (!reduced && Math.floor(t / 2) % 2) rows = wag(rows);
-      if (t % 26 === 0) rows = blink(rows);
+      if (!reduced && Math.floor(frameN / 2) % 2) rows = wag(rows);
+      if (frameN % 26 === 0) rows = blink(rows);
       draw(ctx, rows, 0, 0, 4, pal);
     }
     paint();
-    if (!reduced) setInterval(() => { t++; paint(); }, 160);
+    if (!reduced) setInterval(() => { frameN++; paint(); }, 160);
 
     function hop() {
       buddy.classList.remove("hop"); void buddy.offsetWidth; buddy.classList.add("hop");
@@ -316,13 +343,15 @@
         const key = e.target.dataset.mascot;
         if (e.isIntersecting && key !== current) { current = key; say(LINES[key]); }
       });
-    }, { threshold: 0.45 });
+    }, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
     $$("[data-mascot]").forEach(s => io.observe(s));
 
     document.addEventListener("lula:crash", e => {
       const { meters, cause, best } = e.detail;
-      say(meters >= best && meters > 0 ? `¡Récord! ${meters} m antes de ${cause}.` : `Auch, ${cause}. ${meters} m. ¿Otra?`, 3500);
+      say(meters >= best && meters > 0
+        ? t(`¡Récord! ${meters} m antes de ${cause}.`, `New best! ${meters} m before ${cause}.`)
+        : t(`Auch, ${cause}. ${meters} m. ¿Otra?`, `Ouch, ${cause}. ${meters} m. Again?`), 3500);
     });
-    document.addEventListener("lula:start", () => say("¡Vamos! 🐾", 1500));
+    document.addEventListener("lula:start", () => say(t("¡Vamos! 🐾", "Let's go! 🐾"), 1500));
   }
 })();

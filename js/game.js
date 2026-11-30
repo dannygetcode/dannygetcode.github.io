@@ -41,21 +41,51 @@
   let lula, obstacles, bones, floaters, speed, dist, nextSpawn, t, overAt, milestoneIdx, toast;
   let best = +localStorage.getItem("lula-best") || 0;
   let holding = false, visible = true;
-  const MILESTONES = [
-    [100, "Calentando motores…"],
-    [500, "Medio kilómetro."],
-    [1000, "1 km. Lula ni jadea."],
-    [2000, "2 km. Esto ya es un trote serio."],
-    [5000, "¡5K! Récord de la casa."],
+  const T = window.t || ((es) => es);
+  const RECORD = T("récord", "best");
+  // Quién corre adelante. La otra la sigue y repite sus saltos con retraso.
+  const DOGS = {
+    lula: { name: "Lula", pal: () => palette() },
+    maya: { name: "Maya", pal: () => palette({ R: "#E58AB0", G: "#B98A55", B: "#3F4A57", b: "#64717F" }) },
+  };
+  let leaderKey = localStorage.getItem("lula-leader") === "maya" ? "maya" : "lula";
+  const followerKey = () => (leaderKey === "lula" ? "maya" : "lula");
+  const LEAD_X = 78, FOLLOW_X = 22, GAP = LEAD_X - FOLLOW_X;
+  let history = [], runTime = 0;
+  const MILESTONES = () => [
+    [100, T("Calentando motores…", "Warming up…")],
+    [500, T("Medio kilómetro.", "Half a kilometer.")],
+    [1000, T(`1 km. ${DOGS[leaderKey].name} ni jadea.`, `1 km. ${DOGS[leaderKey].name} isn't even panting.`)],
+    [2000, T("2 km. Esto ya es un trote serio.", "2 km. Now this is a real run.")],
+    [5000, T("¡5K! Récord de la casa.", "5K! House record.")],
   ];
-  bestEl.textContent = `récord ${best} m`;
+  bestEl.textContent = `${RECORD} ${best} m`;
 
   function reset() {
-    lula = { x: 46, y: GROUND - LULA_H, vy: 0, onGround: true };
-    obstacles = []; bones = []; floaters = [];
+    lula = { x: LEAD_X, y: GROUND - LULA_H, vy: 0, onGround: true };
+    obstacles = []; bones = []; floaters = []; history = []; runTime = 0;
     speed = 330; dist = 0; nextSpawn = 520; t = 0; milestoneIdx = 0; toast = null;
   }
   reset();
+
+  // Selector de perra
+  document.querySelectorAll("[data-dog]").forEach(btn => {
+    btn.classList.toggle("on", btn.dataset.dog === leaderKey);
+    btn.addEventListener("click", () => {
+      leaderKey = btn.dataset.dog;
+      localStorage.setItem("lula-leader", leaderKey);
+      document.querySelectorAll("[data-dog]").forEach(b => b.classList.toggle("on", b === btn));
+      if (state !== "run") render(0);
+      canvas.focus({ preventScroll: true });
+    });
+  });
+
+  // Altura de la que sigue: la de la líder hace GAP/speed segundos.
+  function followerY() {
+    const target = runTime - GAP / speed;
+    for (let i = history.length - 1; i >= 0; i--) if (history[i][0] <= target) return history[i];
+    return [0, GROUND - LULA_H, true];
+  }
 
   // ---- Entradas ----
   function press() {
@@ -115,7 +145,7 @@
   }
 
   function update(dt) {
-    t += dt;
+    t += dt; runTime += dt;
     speed = Math.min(780, speed + 9 * dt);
     const dx = speed * dt;
     dist += dx / 40;
@@ -124,6 +154,8 @@
     lula.vy += GRAVITY * dt * (holding && lula.vy < 0 ? 0.62 : 1);
     lula.y += lula.vy * dt;
     if (lula.y >= GROUND - LULA_H) { lula.y = GROUND - LULA_H; lula.vy = 0; lula.onGround = true; }
+    history.push([runTime, lula.y, lula.onGround]);
+    if (history.length > 240) history.shift();
 
     nextSpawn -= dx;
     if (nextSpawn <= 0) spawn();
@@ -145,7 +177,7 @@
         floaters.push({ x: b.x, y: b.y, life: 0.9, text: "+25 m" });
       }
     }
-    const m = MILESTONES[milestoneIdx];
+    const m = MILESTONES()[milestoneIdx];
     if (m && dist >= m[0]) { toast = { text: m[1], life: 2.2 }; milestoneIdx++; }
     if (toast) { toast.life -= dt; if (toast.life <= 0) toast = null; }
   }
@@ -153,9 +185,9 @@
   function crash(o) {
     state = "over"; overAt = performance.now();
     const meters = Math.floor(dist);
-    if (meters > best) { best = meters; localStorage.setItem("lula-best", best); bestEl.textContent = `récord ${best} m`; }
-    lastCause = o.type === "bug" ? "un bug" : "una nube de PM10";
-    document.dispatchEvent(new CustomEvent("lula:crash", { detail: { meters, cause: lastCause, best } }));
+    if (meters > best) { best = meters; localStorage.setItem("lula-best", best); bestEl.textContent = `${RECORD} ${best} m`; }
+    lastCause = o.type === "bug" ? T("un bug", "a bug") : T("una nube de PM10", "a PM10 cloud");
+    document.dispatchEvent(new CustomEvent("lula:crash", { detail: { meters, cause: lastCause, best, dog: DOGS[leaderKey].name } }));
   }
   let lastCause = "";
 
@@ -198,24 +230,31 @@
       } else cloud(o);
     });
 
-    // Lula
-    let rows;
-    if (state === "idle") {
-      rows = S.LULA_STAND;
-      if (!reduced && Math.floor(performance.now() / 260) % 2) rows = wag(rows);
-      if (Math.floor(performance.now() / 120) % 30 === 0) rows = blink(rows);
-    } else if (state === "over") rows = blink(S.LULA_STAND);
-    else if (!lula.onGround) rows = S.LULA_JUMP;
-    else rows = Math.floor(scroll / 40) % 2 ? S.LULA_RUN_A : S.LULA_RUN_B;
+    // Lula y Maya: primero la que sigue (atrás), luego la que guía
+    const now = performance.now();
+    function dogRows(onGround, phase) {
+      if (state === "idle") {
+        let r = S.LULA_STAND;
+        if (!reduced && Math.floor((now + phase) / 260) % 2) r = wag(r);
+        if (Math.floor((now + phase * 3) / 120) % 30 === 0) r = blink(r);
+        return r;
+      }
+      if (state === "over") return blink(S.LULA_STAND);
+      if (!onGround) return S.LULA_JUMP;
+      return Math.floor((scroll + phase) / 40) % 2 ? S.LULA_RUN_A : S.LULA_RUN_B;
+    }
+    const f = state === "run" ? followerY() : [0, GROUND - LULA_H, true];
+    const fb = state === "run" && f[2] ? (Math.floor((scroll + 20) / 40) % 2) * -2 : 0;
+    draw(ctx, dogRows(f[2], 20), FOLLOW_X, f[1] + fb, PX, DOGS[followerKey()].pal());
     const bounce = state === "run" && lula.onGround ? (Math.floor(scroll / 40) % 2) * -2 : 0;
-    draw(ctx, rows, lula.x, lula.y + bounce, PX, pal);
+    draw(ctx, dogRows(lula.onGround, 0), lula.x, lula.y + bounce, PX, DOGS[leaderKey].pal());
 
     // polvo al correr
     if (state === "run" && lula.onGround) {
       ctx.fillStyle = colors.ink3;
       const p = (scroll / 6) % 12;
-      ctx.fillRect(lula.x - 4 - p, GROUND - 4, 3, 3);
-      ctx.fillRect(lula.x - 12 - p * 1.5, GROUND - 8, 2, 2);
+      ctx.fillRect(FOLLOW_X - 4 - p, GROUND - 4, 3, 3);
+      ctx.fillRect(FOLLOW_X - 12 - p * 1.5, GROUND - 8, 2, 2);
     }
 
     // textos flotantes
@@ -237,8 +276,13 @@
     }
 
     const narrow = W < 460;
-    if (state === "idle") centerText(narrow ? "Toca para trotar con Lula" : "Pulsa espacio o toca para trotar con Lula", narrow ? "salta bugs y nubes de PM10" : "Salta bugs y nubes de PM10 · recoge huesos");
-    if (state === "over") centerText(narrow ? `Tropezó con ${lastCause} · ${Math.floor(dist)} m` : `Lula tropezó con ${lastCause} · ${Math.floor(dist)} m`, narrow ? "toca para volver a salir" : "Espacio o toque para volver a salir");
+    const nm = DOGS[leaderKey].name, m = Math.floor(dist);
+    if (state === "idle") centerText(
+      narrow ? T("Toca para salir a trotar", "Tap to go for a run") : T("Pulsa espacio o toca para salir a trotar", "Press space or tap to go for a run"),
+      narrow ? T("salta bugs y nubes de PM10", "jump bugs and PM10 clouds") : T("Salta bugs y nubes de PM10 · recoge huesos", "Jump bugs and PM10 clouds · grab bones"));
+    if (state === "over") centerText(
+      narrow ? T(`Tropezó con ${lastCause} · ${m} m`, `Tripped on ${lastCause} · ${m} m`) : T(`${nm} tropezó con ${lastCause} · ${m} m`, `${nm} tripped on ${lastCause} · ${m} m`),
+      narrow ? T("toca para volver a salir", "tap to run again") : T("Espacio o toque para volver a salir", "Space or tap to run again"));
   }
 
   function centerText(a, b) {
