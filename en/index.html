@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/styles.css?v=4">
+  <link rel="stylesheet" href="../css/styles.css?v=5">
 </head>
 <body>
   <a class="skip" href="#proyectos">Skip to projects</a>
@@ -318,7 +318,7 @@
       <div class="tools">
         <div class="tool reveal"><span class="tool-tag">RAG</span><h4>Retrieve before generating</h4><p>I built <a href="#caso-chat">MikhailAI</a>: local embeddings, pgvector and two thresholds calibrated with data to decide when not to answer.</p></div>
         <div class="tool reveal"><span class="tool-tag">Agents</span><h4>Split the work into roles</h4><p>I work with eight subagents with their own instructions: requirements, architecture, data analytics, UI design, QA, security, debugging and DevOps. I review what each one delivers before integrating it.</p></div>
-        <div class="tool reveal"><span class="tool-tag">MCP</span><h4>Connect the model to tools</h4><p>I use MCP servers so Claude can work with the browser, Gmail, Google Drive, Figma and LinkedIn, with permissions I approve action by action.</p></div>
+        <div class="tool reveal"><span class="tool-tag">MCP</span><h4>Connect the model to tools</h4><p>In personal projects and with my own accounts, I connect Claude to the browser, Figma and Google Drive through MCP servers, with permissions I approve action by action.</p></div>
         <div class="tool reveal"><span class="tool-tag">Skills</span><h4>Turn a repeated process into instructions</h4><p>I wrote my own skills to build my CV in Harvard format with LaTeX, analyze job postings, explain technical topics with a real case and draw UML diagrams.</p></div>
       </div>
 
@@ -328,6 +328,17 @@
         <li><b>Outside the frontier, I double-check.</b> On the task outside what the model did well, consultants using AI were 19 points less likely to be correct <a href="#ref-3">[3]</a>. For econometrics and regulations I check against the original source.</li>
         <li><b>I use it to learn.</b> The largest gains show up for the least experienced <a href="#ref-1">[1]</a>. Before accepting code I ask it to explain why it works.</li>
       </ol>
+
+      <div class="policy reveal">
+        <p class="kicker">Data and confidentiality</p>
+        <p class="policy-main">At work I only use the AI tools the company approves and I follow its information security policy. I don't put personal data, client information or proprietary code into external services without explicit authorization. I handle personal data under Colombia's Law 1581 of 2012 and the data protection law that applies in each country, and I honor any confidentiality agreement I sign.</p>
+        <p class="policy-sub">How I apply this in my projects:</p>
+        <ul>
+          <li><b>CIUMB report engine:</b> the ETL pseudonymizes the data and only aggregates reach the AI layer. A filter blocks emails, ID numbers and tax IDs before anything is sent.</li>
+          <li><b>MikhailAI:</b> it can run with local models or with no language model at all, so documents never have to leave the server.</li>
+          <li><b>Mercado and Desgrabadora:</b> everything is processed on the device. Mercado doesn't even request internet permission.</li>
+        </ul>
+      </div>
 
       <details class="refs reveal">
         <summary>References</summary>
@@ -397,11 +408,11 @@
     <canvas id="buddy-canvas" width="80" height="56" title="Lula" aria-label="Lula, the site mascot. Click to say hi." role="button" tabindex="0"></canvas>
   </div>
 
-  <script src="../js/i18n.js?v=4"></script>
-  <script src="../js/sprites.js?v=4"></script>
-  <script src="../js/game.js?v=4"></script>
-  <script src="../js/data-aei.js?v=4"></script>
-  <script src="../js/ia.js?v=4"></script>
-  <script src="../js/main.js?v=4"></script>
+  <script src="../js/i18n.js?v=5"></script>
+  <script src="../js/sprites.js?v=5"></script>
+  <script src="../js/game.js?v=5"></script>
+  <script src="../js/data-aei.js?v=5"></script>
+  <script src="../js/ia.js?v=5"></script>
+  <script src="../js/main.js?v=5"></script>
 </body>
 </html>
