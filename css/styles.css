@@ -26,19 +26,23 @@ h1, h2 { margin: 0; font-weight: 600; letter-spacing: -0.015em; line-height: 1.1
 
 .app { display: grid; grid-template-columns: minmax(320px, 42%) 1fr; height: 100vh; height: 100dvh; }
 
-/* ---------- Fotos (a sangre, sin esquinas redondeadas) ---------- */
-.stage { position: relative; overflow: hidden; background: #d9d7d2; }
+/* ---------- Fotos: tarjeta redondeada, pie sobre la foto y puntos redondos ---------- */
+.stage { position: relative; margin: 16px 0 16px 16px; border-radius: 20px; overflow: hidden; background: #e8e6e1; }
 .stage-imgs { position: absolute; inset: 0; }
 .stage-imgs img {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-  opacity: 0; transition: opacity 1s ease;
+  opacity: 0; transform: scale(1.04); transition: opacity .9s ease, transform 7s ease-out;
 }
-.stage-imgs img.on { opacity: 1; }
-.stage-foot { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: stretch; justify-content: space-between; }
-.stage-cap { background: var(--paper); color: var(--ink); font-size: 13px; padding: 10px 16px; border-top-right-radius: 2px; max-width: 75%; }
-.stage-dots { display: flex; align-items: center; gap: 4px; padding: 0 16px 14px; align-self: flex-end; }
-.stage-dots button { width: 16px; height: 3px; padding: 0; border: 0; background: rgba(255,255,255,.55); cursor: pointer; transition: background .3s, width .3s; }
-.stage-dots button.on { background: #fff; width: 28px; }
+.stage-imgs img.on { opacity: 1; transform: scale(1); }
+.stage-foot {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 22px 18px;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
+  background: linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,0));
+}
+.stage-cap { color: #fff; font-size: 14px; font-weight: 500; text-shadow: 0 1px 2px rgba(0,0,0,.4); }
+.stage-dots { display: flex; gap: 6px; flex: none; }
+.stage-dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 99px; background: rgba(255,255,255,.55); cursor: pointer; transition: width .3s, background .3s; }
+.stage-dots button.on { width: 22px; background: #fff; }
 
 /* ---------- Panel ---------- */
 .panel { display: flex; flex-direction: column; min-width: 0; height: 100%; }
@@ -213,7 +217,9 @@ input[type=range] { width: 100%; accent-color: var(--ink); }
 }
 @media (max-width: 900px) {
   .app { grid-template-columns: 1fr; grid-template-rows: 34vh 1fr; grid-template-rows: 34dvh 1fr; }
-  .stage-cap { font-size: 12px; padding: 7px 12px; }
+  .stage { margin: 10px 10px 0; border-radius: 16px; }
+  .stage-foot { padding: 40px 14px 12px; }
+  .stage-cap { font-size: 12.5px; }
   .top { padding: 10px 16px; gap: 14px; }
   .avatar { width: 34px; height: 34px; }
   .me-text { display: none; }
