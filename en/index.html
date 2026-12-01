@@ -1,418 +1,233 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-base="../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Daniel Barragán · An economist who writes software</title>
-  <meta name="description" content="Economist and Software Engineering student. Four data projects told as case studies: problem, data, method, result and what I learned.">
-  <meta property="og:title" content="Daniel Barragán · An economist who writes software">
-  <meta property="og:description" content="Data, econometrics and software projects told as case studies.">
+  <title>Daniel Barragán · Economist and software developer</title>
+  <meta name="description" content="Economist from UPTC and Software Engineering student. Data, econometrics and backend projects.">
+  <meta property="og:title" content="Daniel Barragán · Economist and software developer">
+  <meta property="og:description" content="Data, econometrics and backend projects in a few slides.">
+  <meta property="og:image" content="https://dannygetcode.github.io/assets/img/graduacion.webp">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#F5F2EA">
+  <meta name="theme-color" content="#ffffff">
   <link rel="alternate" hreflang="es" href="https://dannygetcode.github.io/">
   <link rel="alternate" hreflang="en" href="https://dannygetcode.github.io/en/">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/styles.css?v=5">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css?v=10">
 </head>
 <body>
-  <a class="skip" href="#proyectos">Skip to projects</a>
+<div class="app">
 
-  <header class="nav">
-    <a class="brand" href="#inicio" aria-label="Home">
-      <span class="brand-mark" aria-hidden="true"></span>
-      Daniel Barragán
-    </a>
-    <nav aria-label="Sections">
-      <a href="#proyectos">Projects</a>
-      <a href="#como-trabajo">How I work</a>
-      <a href="#ia">AI</a>
-      <a href="#fuera">Off the keyboard</a>
-      <a href="../" class="nav-lang" hreflang="es" lang="es" title="Versión en español">ES</a>
-      <a href="#contacto" class="nav-cta">Contact</a>
-    </nav>
-  </header>
+  <aside class="stage" aria-label="Photos">
+    <div class="stage-imgs" id="stage-imgs"></div>
+    <div class="stage-foot">
+      <p class="stage-cap" id="stage-cap" aria-live="polite"></p>
+      <div class="stage-dots" id="stage-dots" aria-label="Choose a photo"></div>
+    </div>
+  </aside>
 
-  <main>
-    <!-- HERO -->
-    <section id="inicio" class="hero" data-mascot="hero">
-      <div class="hero-text">
-        <p class="kicker reveal">Economist · Software Engineering · Data</p>
-        <h1 class="reveal">An economist who<br><em>writes software.</em></h1>
-        <p class="lead reveal">I build complete data systems: the schema, the pipeline, the statistics and the screen where someone makes a decision with the result. Below are four projects told as case studies, with the problem, the data, the method, what came out and what I learned.</p>
-        <div class="hero-ctas reveal">
-          <a class="btn btn-primary" href="#proyectos">See the cases</a>
-          <a class="btn btn-ghost" href="https://github.com/dannygetcode" target="_blank" rel="noopener">GitHub</a>
-        </div>
-      </div>
+  <section class="panel">
+    <header class="top">
+      <a class="me" href="#inicio" data-go="inicio">
+        <img class="avatar" src="../assets/img/perfil.webp" alt="Profile photo of Daniel Barragán" width="44" height="44">
+        <span class="me-text"><b>Daniel Barragán</b><small>Economist · Data and backend</small></span>
+      </a>
+      <nav class="tabs" aria-label="Sections">
+        <a href="#inicio" data-go="inicio" data-group="inicio">Home</a>
+        <a href="#hipotecario" data-go="hipotecario" data-group="proyectos">Projects</a>
+        <a href="#ia-estudios" data-go="ia-estudios" data-group="ia">AI</a>
+        <a href="#lula-maya" data-go="lula-maya" data-group="personal">Personal</a>
+        <a href="#contacto" data-go="contacto" data-group="contacto">Contact</a>
+      </nav>
+      <a class="lang" href="../" hreflang="es" lang="es" title="Versión en español">ES</a>
+    </header>
 
-      <figure class="game-card reveal" aria-labelledby="game-cap">
-        <div class="game-top">
-          <span class="game-title">Mini game</span>
-          <div class="seg seg-dog" role="group" aria-label="Who runs in front">
-            <span class="seg-label">Lead</span>
-            <button type="button" data-dog="lula" class="on">Lula</button>
-            <button type="button" data-dog="maya">Maya</button>
-          </div>
-          <span class="game-best" id="game-best">best 0 m</span>
-        </div>
-        <canvas id="game" tabindex="0" aria-label="Mini game: Lula and Maya, two Yorkies, run and jump over bugs and PM10 clouds. Press space or tap to jump."></canvas>
-        <figcaption id="game-cap">
-          <kbd>Space</kbd> or tap to jump. You steer the dog in front; the other one follows and jumps where she jumped. Dodge bugs and PM10 clouds and grab bones.
-        </figcaption>
-      </figure>
-    </section>
+    <main class="slides" id="slides" aria-roledescription="carousel" aria-label="Content">
 
-    <!-- NUMBERS -->
-    <section class="strip" aria-label="In numbers">
-      <div class="strip-item reveal"><strong data-count="2">0</strong><span>degrees: Economics (UPTC) and Software Engineering (UMB)</span></div>
-      <div class="strip-item reveal"><strong data-count="701">0</strong><span>passing tests in the CIUMB report engine</span></div>
-      <div class="strip-item reveal"><strong data-count="9326">0</strong><span>DANE households in the mortgage model</span></div>
-      <div class="strip-item reveal"><strong data-count="1.8" data-decimals="1" data-suffix=" M">0</strong><span>IDEAM rows profiled before modeling PM10</span></div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section id="proyectos" class="section">
-      <header class="section-head reveal">
-        <p class="kicker">Case studies</p>
-        <h2>Four projects, from start to finish</h2>
-        <p class="section-sub">The code is on GitHub. This is what doesn't fit in a repository: why each project exists and which decisions hold it up.</p>
-      </header>
-
-      <!-- CASE 1 -->
-      <article class="case" id="caso-hipotecario" data-mascot="hipotecario">
-        <div class="case-body reveal">
-          <p class="case-tag"><span class="pill pill-clay">Econometrics</span> Economics thesis · UPTC</p>
-          <h3>Who gets a mortgage in Colombia?</h3>
-          <dl class="case-steps">
-            <div><dt>Problem</dt><dd>Find which household traits are associated with holding an active mortgage, and what changed between 2019 and 2024.</dd></div>
-            <div><dt>Data</dt><dd>DANE's National Quality of Life Survey, 2019 and 2024, with expansion factors. 5,058 and 4,268 households in Bogotá and urban Boyacá, Tolima and Meta.</dd></div>
-            <div><dt>Method</dt><dd>Weighted Logit with robust standard errors, Probit as a robustness check, and average marginal effects.</dd></div>
-            <div><dt>Result</dt><dd>A household head with higher education raises the probability by about <b>4.4 points</b> in 2019 and <b>4.9</b> in 2024 (p &lt; 0.01). Labor income was <b>not significant</b> in either year. This is association, not causation.</dd></div>
-            <div><dt>Learned</dt><dd>A model that stays in a Stata table goes unread. So I turned it into a simulator anyone can play with.</dd></div>
-          </dl>
-          <p class="case-links">
-            <a href="https://dannygetcode.github.io/simulador-hipotecario/" target="_blank" rel="noopener">Full 3D simulator (Spanish) →</a>
-            <a href="https://github.com/dannygetcode/simulador-hipotecario" target="_blank" rel="noopener">Code</a>
-          </p>
-        </div>
-
-        <div class="case-visual reveal">
-          <div class="widget" id="logit">
-            <div class="widget-head">
-              <span>Try it with the real coefficients</span>
-              <div class="seg" role="group" aria-label="Model year">
-                <button type="button" data-year="2019">2019</button>
-                <button type="button" data-year="2024" class="on">2024</button>
-              </div>
-            </div>
-            <label class="field">Territory
-              <select id="lg-terr">
-                <option value="bogota">Bogotá D.C.</option>
-                <option value="boyaca">Urban Boyacá</option>
-                <option value="tolima">Urban Tolima</option>
-                <option value="meta">Urban Meta</option>
-              </select>
-            </label>
-            <label class="field"><span>Age of household head: <b id="lg-edad-v">40</b> years</span>
-              <input type="range" id="lg-edad" min="20" max="80" value="40">
-            </label>
-            <div class="toggles">
-              <label class="switch"><input type="checkbox" id="lg-edu"><span></span> Higher education</label>
-              <label class="switch"><input type="checkbox" id="lg-formal"><span></span> Formal job with contract</label>
-            </div>
-            <div class="logit-out">
-              <div class="waffle" id="lg-waffle" aria-hidden="true"></div>
-              <div>
-                <p class="big" id="lg-p">0%</p>
-                <p class="muted" id="lg-txt">estimated probability of holding an active mortgage</p>
-              </div>
-            </div>
-            <p class="fine">Income held at the territory mean. Coefficients from Table 9.1 of the thesis. Out of 100 households with this profile, the filled dots are the ones the model predicts would have a mortgage.</p>
-          </div>
+      <article class="slide" id="inicio" data-photo="graduacion" data-group="inicio">
+        <p class="kicker">Economist · Software Engineering · Data</p>
+        <h1>Hi, I'm Daniel.</h1>
+        <p class="lead">I'm an economist from UPTC and I study Software Engineering at Universidad Manuela Beltrán. I build complete data systems: the database, the ETL, the statistical model and the screen where someone makes a decision with the result.</p>
+        <p>I like problems with real data, such as access to home loans or air quality in Boyacá. The next slides cover four projects and how I use AI at work.</p>
+        <dl class="facts">
+          <div><dt>701</dt><dd>automated tests in the CIUMB report engine</dd></div>
+          <div><dt>9,326</dt><dd>DANE households in my mortgage model</dd></div>
+          <div><dt>1.8 M</dt><dd>IDEAM rows profiled for my thesis</dd></div>
+        </dl>
+        <div class="ctas">
+          <a class="btn btn-primary" href="#hipotecario" data-go="hipotecario">See projects</a>
+          <a class="btn" href="https://www.linkedin.com/in/daniel-chia-data" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/dannygetcode" target="_blank" rel="noopener">GitHub</a>
         </div>
       </article>
 
-      <!-- CASE 2 -->
-      <article class="case case-flip" id="caso-motor" data-mascot="motor">
-        <div class="case-body reveal">
-          <p class="case-tag"><span class="pill pill-blue">Data + AI</span> Internship · CIUMB, Universidad Manuela Beltrán</p>
-          <h3>AI reports where the AI makes up no numbers</h3>
-          <dl class="case-steps">
-            <div><dt>Problem</dt><dd>The research center wanted to request reports by typing a question. The risk was a language model inventing a figure that then ended up in an official document.</dd></div>
-            <div><dt>Data</dt><dd>The CIUMB system database, read through read-only views, pseudonymized in a nightly ETL and organized into a data warehouse.</dd></div>
-            <div><dt>Method</dt><dd>The AI turns the question into a JSON spec and writes the prose. The numbers come from a statistics engine (pandas, SciPy, statsmodels, scikit-learn) over parameterized, whitelisted SQL. A validator checks every number in the text against the computed results.</dd></div>
-            <div><dt>Result</dt><dd>Reports in PDF, DOCX, XLSX, HTML and CSV. All 10 acceptance prompts pass end to end and <b>701 tests</b> are green. If the AI goes down, the report still ships with template text.</dd></div>
-            <div><dt>Learned</dt><dd>Give the AI the work it does well, understanding and writing, and take away what it can't guarantee: the numbers.</dd></div>
-          </dl>
-          <p class="case-links">
-            <a href="https://github.com/dannygetcode/Motor_Estadistico_Capa_Analitica_CIUMB" target="_blank" rel="noopener">Repository →</a>
-            <a href="https://github.com/dannygetcode/Motor_Estadistico_Capa_Analitica_CIUMB/tree/main/src/ciumb_analitica/motor" target="_blank" rel="noopener">Statistics engine</a>
-          </p>
-        </div>
-
-        <div class="case-visual reveal">
-          <div class="widget pipeline" id="pipeline">
-            <div class="widget-head"><span>How a request flows</span><span class="tag-mini">example</span></div>
-            <ol class="pipe-steps">
-              <li>Free-form question</li>
-              <li>JSON spec</li>
-              <li>Read-only SQL</li>
-              <li>Statistics engine</li>
-              <li>Writing + validator</li>
-            </ol>
-            <div class="pipe-screen">
-              <p class="pipe-q">"How much did consulting revenue change between 2025 and 2026?"</p>
-              <p class="pipe-a" id="pipe-a"></p>
+      <article class="slide" id="hipotecario" data-photo="graduacion" data-group="proyectos">
+        <p class="kicker">Project 1 of 4 · Econometrics · UPTC</p>
+        <h2>Who gets a home loan in Colombia?</h2>
+        <p>My Economics thesis estimates which household traits are associated with holding an active mortgage. I used DANE's National Quality of Life Survey for 2019 and 2024 (5,058 and 4,268 households) with a weighted Logit and a Probit as a robustness check.</p>
+        <p>When the household head has higher education, the probability rises by about 4.4 points in 2019 and 4.9 in 2024. Labor income was not significant in either year. These are associations, not causal effects.</p>
+        <div class="card calc" id="logit">
+          <div class="calc-head">
+            <span>Try it with the model's coefficients</span>
+            <div class="seg" role="group" aria-label="Model year">
+              <button type="button" data-year="2019">2019</button>
+              <button type="button" data-year="2024" class="on">2024</button>
+            </div>
+          </div>
+          <div class="calc-body">
+            <div class="calc-inputs">
+              <label class="field">Territory
+                <select id="lg-terr">
+                  <option value="bogota">Bogotá D.C.</option>
+                  <option value="boyaca">Urban Boyacá</option>
+                  <option value="tolima">Urban Tolima</option>
+                  <option value="meta">Urban Meta</option>
+                </select>
+              </label>
+              <label class="field"><span>Age of household head: <b id="lg-edad-v">40</b></span>
+                <input type="range" id="lg-edad" min="20" max="80" value="40">
+              </label>
+              <label class="check"><input type="checkbox" id="lg-edu"> Higher education</label>
+              <label class="check"><input type="checkbox" id="lg-formal"> Formal job with contract</label>
+            </div>
+            <div class="calc-out">
+              <p class="big" id="lg-p">0%</p>
+              <p class="muted" id="lg-txt">estimated probability</p>
             </div>
           </div>
         </div>
+        <p class="links"><a href="https://dannygetcode.github.io/simulador-hipotecario/" target="_blank" rel="noopener">Full 3D simulator (Spanish)</a><a href="https://github.com/dannygetcode/simulador-hipotecario" target="_blank" rel="noopener">Code</a></p>
       </article>
 
-      <!-- CASE 3 -->
-      <article class="case" id="caso-pm10" data-mascot="pm10">
-        <div class="case-body reveal">
-          <p class="case-tag"><span class="pill pill-green">Forecasting</span> Software Engineering thesis · in progress</p>
-          <h3>Monitoring the air in the Sogamoso–Nobsa industrial corridor</h3>
-          <dl class="case-steps">
-            <div><dt>Problem</dt><dd>The corridor concentrates cement, lime and steel plants. Colombian Resolution 2254 of 2017 sets prevention, alert and emergency levels for PM10, but declaring them on time requires validating hourly data from several stations.</dd></div>
-            <div><dt>Data</dt><dd>IDEAM open data for 2020–2024: 1.8 million rows from five Corpoboyacá stations. PM10 completeness ranges from 53% to 95% by station and year, and that shapes the design.</dd></div>
-            <div><dt>Method</dt><dd>Seven services, each with its own OpenAPI contract, in three containers. A simulator replays history with a virtual clock and injects failures. The 24-hour forecast ships with a prediction interval.</dd></div>
-            <div><dt>Status</dt><dd>Data quality profile, a 60-story backlog, three ADRs and the PostgreSQL 16 schema, where a trigger blocks edits to raw data. Next: the virtual clock and ingestion.</dd></div>
-            <div><dt>Learned</dt><dd>A mobile station had coordinates in Tunja. Profiling the data before modeling kept me from training on another city's air.</dd></div>
-          </dl>
-          <p class="case-links">
-            <a href="https://github.com/dannygetcode/Trabajo_de_Grado_Vigilancia_PM10_Sogamoso_Nobsa" target="_blank" rel="noopener">Repository →</a>
-          </p>
-        </div>
-
-        <div class="case-visual reveal">
-          <div class="widget" id="pm10">
-            <div class="widget-head"><span>From hourly reading to regulatory level</span><span class="tag-mini">illustrative series</span></div>
-            <svg id="pm10-svg" viewBox="0 0 520 280" role="img" aria-label="Illustrative chart: hourly PM10 readings and their 24-hour moving average against the 75 microgram limit and the 155 prevention level."></svg>
-            <div class="legend">
-              <span><i class="lg-hour"></i>Hourly reading</span>
-              <span><i class="lg-avg"></i>24 h moving average</span>
-              <span><i class="lg-lim"></i>24 h limit (75 µg/m³)</span>
-            </div>
-            <p class="fine">Simulated data to show the calculation. Levels come from Res. 2254 of 2017.</p>
-          </div>
-        </div>
+      <article class="slide" id="ciumb" data-photo="auditorio" data-group="proyectos">
+        <p class="kicker">Project 2 of 4 · Data and AI · Internship at CIUMB</p>
+        <h2>AI reports where the model writes no numbers</h2>
+        <p>UMB's research center wanted to request reports by typing a question. The risk was a language model inventing a number that then ended up in an official document.</p>
+        <p>I designed the service so the AI only interprets the question and writes the prose. The numbers come from a Python statistics engine that queries the data warehouse with parameterized SQL. Before the report is exported, a validator checks every number in the text against the computed results.</p>
+        <ol class="flow" id="flow">
+          <li>Question</li><li>JSON spec</li><li>Read-only SQL</li><li>Statistics engine</li><li>Validator</li>
+        </ol>
+        <dl class="facts facts-sm">
+          <div><dt>701</dt><dd>passing tests</dd></div>
+          <div><dt>5</dt><dd>formats: PDF, DOCX, XLSX, HTML and CSV</dd></div>
+          <div><dt>0</dt><dd>numbers written by the language model</dd></div>
+        </dl>
+        <p class="links"><a href="https://github.com/dannygetcode/Motor_Estadistico_Capa_Analitica_CIUMB" target="_blank" rel="noopener">Repository</a></p>
       </article>
 
-      <!-- CASE 4 -->
-      <article class="case case-flip" id="caso-chat" data-mascot="chat">
-        <div class="case-body reveal">
-          <p class="case-tag"><span class="pill pill-clay">RAG</span> 2024 hackathon, rebuilt as a product</p>
-          <h3>A citizen assistant that says "I don't know" when it doesn't</h3>
-          <dl class="case-steps">
-            <div><dt>Problem</dt><dd>People ask city hall about procedures, taxes and transport. A chatbot that invents a requirement does more harm than having no chatbot.</dd></div>
-            <div><dt>Data</dt><dd>Documents uploaded by city hall in PDF, Markdown or text, split by section so tables arrive whole.</dd></div>
-            <div><dt>Method</dt><dd>RAG with local multilingual embeddings and pgvector. It drops passages with similarity below 0.25 or below 80% of the best match, two thresholds calibrated with data. The model is swapped with an environment variable.</dd></div>
-            <div><dt>Result</dt><dd>Every answer numbers its sources. If none pass the filter, it says it doesn't have the information <b>without calling the model</b>. It runs free end to end, even with no language model.</dd></div>
-            <div><dt>Learned</dt><dd>It started as a Streamlit prototype. Rebuilding it showed me the hard part of RAG is deciding when not to answer.</dd></div>
-          </dl>
-          <p class="case-links">
-            <a href="https://github.com/dannygetcode/ChatBot" target="_blank" rel="noopener">Repository →</a>
-          </p>
-        </div>
-
-        <div class="case-visual reveal">
-          <div class="widget chat" id="chat">
-            <div class="widget-head"><span>MikhailAI</span><span class="tag-mini">sample conversation</span></div>
-            <div class="chat-log" id="chat-log" aria-live="off"></div>
-          </div>
-        </div>
+      <article class="slide" id="pm10" data-photo="campus" data-group="proyectos">
+        <p class="kicker">Project 3 of 4 · Forecasting · Thesis in progress</p>
+        <h2>Monitoring the air in the Sogamoso-Nobsa corridor</h2>
+        <p>The industrial corridor between Sogamoso and Nobsa has cement, lime and steel plants. Colombian Resolution 2254 of 2017 sets prevention, alert and emergency levels for PM10, and declaring them on time requires validating hourly data from several stations.</p>
+        <p>I work with 1.8 million rows of IDEAM open data from 2020 to 2024 and five Corpoboyacá stations. While profiling them I found a mobile station with coordinates in Tunja and excluded it before modeling. The system will have seven services with OpenAPI contracts and a 24-hour forecast with a prediction interval.</p>
+        <figure class="card mini-fig">
+          <svg id="pm10-svg" viewBox="0 0 520 190" role="img" aria-label="Illustrative PM10 series: hourly readings and 24-hour moving average against the 75 microgram per cubic meter limit."></svg>
+          <figcaption>Illustrative series: hourly reading (gray), 24 h moving average (green) and 75 µg/m³ daily limit (red).</figcaption>
+        </figure>
+        <p class="links"><a href="https://github.com/dannygetcode/Trabajo_de_Grado_Vigilancia_PM10_Sogamoso_Nobsa" target="_blank" rel="noopener">Repository</a></p>
       </article>
-    </section>
 
-    <!-- HOW I WORK -->
-    <section id="como-trabajo" class="section section-tint" data-mascot="trabajo">
-      <header class="section-head reveal">
-        <p class="kicker">How I work</p>
-        <h2>The boring parts that keep a system alive</h2>
-      </header>
-      <div class="grid-4">
-        <div class="principle reveal"><span class="num">01</span><h4>Every number has a source</h4><p>If a number shows up on a screen or in a report, I can tell you which table and which calculation it came from.</p></div>
-        <div class="principle reveal"><span class="num">02</span><h4>Tests against the real thing</h4><p>Integration tests run against real PostgreSQL with Testcontainers, and CI runs them on every push.</p></div>
-        <div class="principle reveal"><span class="num">03</span><h4>Decisions in writing</h4><p>Larger projects keep ADRs. Whoever comes next can read why the system looks the way it does.</p></div>
-        <div class="principle reveal"><span class="num">04</span><h4>Forecasts with their doubt</h4><p>A forecast ships with a prediction interval and backtest metrics. Simulated data never mixes with measured data.</p></div>
-      </div>
-    </section>
+      <article class="slide" id="mikhailai" data-photo="uniandes" data-group="proyectos">
+        <p class="kicker">Project 4 of 4 · RAG · 2024 hackathon</p>
+        <h2>A citizen assistant that says "I don't know" when it doesn't</h2>
+        <p>MikhailAI answers questions about procedures, taxes and transport using only the documents city hall uploads, and it cites the section each answer comes from.</p>
+        <p>It started as a Streamlit prototype during a hackathon. I rebuilt it with FastAPI, Next.js and pgvector. Two thresholds calibrated with data decide whether a passage is useful, and if none passes the filter the assistant says it doesn't have the information without calling the model.</p>
+        <div class="card chat" id="chat-log" aria-live="off"></div>
+        <p class="links"><a href="https://github.com/dannygetcode/ChatBot" target="_blank" rel="noopener">Repository</a></p>
+      </article>
 
-    <!-- OTHERS -->
-    <section class="section" data-mascot="otros">
-      <header class="section-head reveal">
+      <article class="slide" id="otros" data-photo="uniandes" data-group="proyectos">
         <p class="kicker">I also built</p>
         <h2>Other projects</h2>
-      </header>
-      <div class="grid-3">
-        <a class="mini reveal" href="https://github.com/dannygetcode/App_Mercado" target="_blank" rel="noopener">
-          <h4>Mercado</h4><p>Android app that keeps a running grocery total against a budget. It reads prices with on-device OCR and has no internet permission.</p><span class="stack">Kotlin · Compose · SQLCipher · ML Kit</span></a>
-        <a class="mini reveal" href="https://github.com/dannygetcode/parqueadero-sistema" target="_blank" rel="noopener">
-          <h4>Parking system</h4><p>API, web panel and mobile app to run a real parking lot.</p><span class="stack">Spring Boot · Next.js · Kotlin</span></a>
-        <a class="mini reveal" href="https://github.com/dannygetcode/Desgrabadora" target="_blank" rel="noopener">
-          <h4>Desgrabadora</h4><p>Transcribes audio and video to text and subtitles on your own machine, without uploading anything.</p><span class="stack">Python · faster-whisper</span></a>
-        <a class="mini reveal" href="https://github.com/dannygetcode/Sitio-Web" target="_blank" rel="noopener">
-          <h4>Wool clothing store</h4><p>Online store with an admin panel, transactional orders and E2E tests.</p><span class="stack">NestJS · PostgreSQL · Next.js</span></a>
-        <a class="mini reveal" href="https://github.com/dannygetcode/instituto-horizonte" target="_blank" rel="noopener">
-          <h4>Instituto Horizonte</h4><p>Website and academic management with JWT authentication.</p><span class="stack">React · Vite · Spring Boot</span></a>
-        <div class="mini reveal">
-          <h4>3D butterfly house</h4><p>A Unity world built to learn how a 3D scene comes together from scratch.</p><span class="stack">Unity · C#</span></div>
-      </div>
-    </section>
-
-    <!-- AI: EVIDENCE AND PRACTICE -->
-    <section id="ia" class="section report" data-mascot="ia">
-      <header class="section-head reveal">
-        <p class="kicker">AI at work · evidence and practice</p>
-        <h2>How I use AI, and what the evidence says</h2>
-        <p class="section-sub">I use AI every day to code, analyze data and learn. Before explaining how, I look at what has been measured: controlled experiments and the Anthropic Economic Index. Every figure has its source; I built the charts from that data.</p>
-      </header>
-
-      <div class="stats reveal">
-        <div class="stat"><strong>−40%</strong><span>time on professional writing tasks with ChatGPT <a href="#ref-2">[2]</a></span></div>
-        <div class="stat"><strong>+14%</strong><span>issues resolved per hour in customer support; +34% for novice agents <a href="#ref-1">[1]</a></span></div>
-        <div class="stat stat-neg"><strong>+19%</strong><span>more time for expert developers working in their own repositories <a href="#ref-5">[5]</a></span></div>
-        <div class="stat"><strong>35.9%</strong><span>of Claude.ai conversations are computer and mathematical tasks <a href="#ref-6">[6]</a></span></div>
-      </div>
-
-      <figure class="fig reveal">
-        <svg id="fig-exp" viewBox="0 0 760 520" role="img" aria-labelledby="fig1-cap"></svg>
-        <figcaption id="fig1-cap"><b>Figure 1.</b> Effect of using generative AI in randomized experiments. Panel A: change in task completion time (negative is faster). Panel B: change in output, quality or accuracy. Sources: <a href="#ref-1">[1]</a>–<a href="#ref-5">[5]</a>.</figcaption>
-      </figure>
-      <p class="note reveal">These studies measure different things in different populations, so they can't be averaged. What does repeat is that gains are large on well-scoped tasks and for less experienced people, and they shrink or reverse when the expert already masters the task or the task falls outside what the model does well.</p>
-
-      <div class="fig-grid">
-        <figure class="fig reveal">
-          <svg id="fig-paises" viewBox="0 0 560 420" role="img" aria-labelledby="fig2-cap"></svg>
-          <figcaption id="fig2-cap"><b>Figure 2.</b> Claude usage per person versus income across 114 countries, log scale. Vertical axis: Anthropic AI Usage Index (a country's share of conversations divided by its share of the working-age population). Horizontal axis: GDP per working-age person, USD. Line: OLS in logs. Data: <a href="#ref-6">[6]</a>, August 4–11, 2025, countries with at least 200 conversations; my own calculation.</figcaption>
-        </figure>
-        <aside class="callout reveal" id="callout-col">
-          <p class="kicker">Colombia in the index</p>
-          <p class="callout-big"><span id="col-aui">0.82</span></p>
-          <p>That is Colombia's usage-per-person index, with a GDP per working-age person of USD 11,314. At that income the line predicts <b id="col-pred">0.57</b>, so Colombia uses Claude <b id="col-ratio">1.46</b> times what its income would suggest.</p>
-          <p class="fine">Across countries, 1% higher GDP goes with a 0.69% higher index (r = 0.84). This is an association, not a causal relationship.</p>
-        </aside>
-      </div>
-
-      <div class="fig-grid fig-grid-2">
-        <figure class="fig reveal">
-          <svg id="fig-ocup" viewBox="0 0 560 360" role="img" aria-labelledby="fig3-cap"></svg>
-          <figcaption id="fig3-cap"><b>Figure 3.</b> Share of Claude.ai conversations by occupational group, classified by O*NET task. The 8 largest groups; unclassified excluded. Source: <a href="#ref-6">[6]</a>.</figcaption>
-        </figure>
-        <figure class="fig reveal">
-          <svg id="fig-colab" viewBox="0 0 560 360" role="img" aria-labelledby="fig4-cap"></svg>
-          <figcaption id="fig4-cap"><b>Figure 4.</b> Collaboration patterns on Claude.ai, Colombia versus the world. "Directive" means handing off the whole task; "learning" means asking for explanations. Worldwide, directive conversations went from 27% to 39% between late 2024 and August 2025. Source: <a href="#ref-6">[6]</a>.</figcaption>
-        </figure>
-      </div>
-
-      <div class="caveat reveal">
-        <p class="kicker">Estimates, not measurements</p>
-        <p>Using 100,000 conversations, Anthropic estimated that Claude cuts task time by 80% and that, with universal adoption over ten years, this would add 1.8% to annual US labor productivity growth <a href="#ref-7">[7]</a>. The model estimates the durations itself and they exclude time spent checking, so I read this as an upper bound. The March 2026 report adds that more experienced users have successful conversations more often <a href="#ref-8">[8]</a>: using AI well is also something you learn.</p>
-      </div>
-
-      <h3 class="report-h3 reveal">What I do with this</h3>
-      <div class="tools">
-        <div class="tool reveal"><span class="tool-tag">RAG</span><h4>Retrieve before generating</h4><p>I built <a href="#caso-chat">MikhailAI</a>: local embeddings, pgvector and two thresholds calibrated with data to decide when not to answer.</p></div>
-        <div class="tool reveal"><span class="tool-tag">Agents</span><h4>Split the work into roles</h4><p>I work with eight subagents with their own instructions: requirements, architecture, data analytics, UI design, QA, security, debugging and DevOps. I review what each one delivers before integrating it.</p></div>
-        <div class="tool reveal"><span class="tool-tag">MCP</span><h4>Connect the model to tools</h4><p>In personal projects and with my own accounts, I connect Claude to the browser, Figma and Google Drive through MCP servers, with permissions I approve action by action.</p></div>
-        <div class="tool reveal"><span class="tool-tag">Skills</span><h4>Turn a repeated process into instructions</h4><p>I wrote my own skills to build my CV in Harvard format with LaTeX, analyze job postings, explain technical topics with a real case and draw UML diagrams.</p></div>
-      </div>
-
-      <ol class="rules reveal">
-        <li><b>I measure instead of trusting the feeling.</b> In the METR study developers believed they had been 20% faster when they were 19% slower <a href="#ref-5">[5]</a>. So I run the tests and compare results.</li>
-        <li><b>The AI writes and the code computes.</b> That's the rule of the CIUMB report engine: no number comes from the model.</li>
-        <li><b>Outside the frontier, I double-check.</b> On the task outside what the model did well, consultants using AI were 19 points less likely to be correct <a href="#ref-3">[3]</a>. For econometrics and regulations I check against the original source.</li>
-        <li><b>I use it to learn.</b> The largest gains show up for the least experienced <a href="#ref-1">[1]</a>. Before accepting code I ask it to explain why it works.</li>
-      </ol>
-
-      <div class="policy reveal">
-        <p class="kicker">Data and confidentiality</p>
-        <p class="policy-main">At work I only use the AI tools the company approves and I follow its information security policy. I don't put personal data, client information or proprietary code into external services without explicit authorization. I handle personal data under Colombia's Law 1581 of 2012 and the data protection law that applies in each country, and I honor any confidentiality agreement I sign.</p>
-        <p class="policy-sub">How I apply this in my projects:</p>
-        <ul>
-          <li><b>CIUMB report engine:</b> the ETL pseudonymizes the data and only aggregates reach the AI layer. A filter blocks emails, ID numbers and tax IDs before anything is sent.</li>
-          <li><b>MikhailAI:</b> it can run with local models or with no language model at all, so documents never have to leave the server.</li>
-          <li><b>Mercado and Desgrabadora:</b> everything is processed on the device. Mercado doesn't even request internet permission.</li>
+        <ul class="list">
+          <li><a href="https://github.com/dannygetcode/App_Mercado" target="_blank" rel="noopener"><b>Mercado</b><span>Android app that keeps a grocery total against a budget. It reads prices with on-device OCR and doesn't request internet permission.</span><em>Kotlin · Compose · SQLCipher</em></a></li>
+          <li><a href="https://github.com/dannygetcode/parqueadero-sistema" target="_blank" rel="noopener"><b>Parking system</b><span>API, web panel and mobile app to run a parking lot.</span><em>Spring Boot · Next.js · Kotlin</em></a></li>
+          <li><a href="https://github.com/dannygetcode/Desgrabadora" target="_blank" rel="noopener"><b>Desgrabadora</b><span>Transcribes audio and video to text and subtitles on your own computer.</span><em>Python · faster-whisper</em></a></li>
+          <li><a href="https://github.com/dannygetcode/Sitio-Web" target="_blank" rel="noopener"><b>Wool clothing store</b><span>Online store with an admin panel, transactional orders and E2E tests.</span><em>NestJS · PostgreSQL · Next.js</em></a></li>
+          <li><a href="https://github.com/dannygetcode/instituto-horizonte" target="_blank" rel="noopener"><b>Instituto Horizonte</b><span>Website and academic management with JWT authentication.</span><em>React · Spring Boot</em></a></li>
         </ul>
-      </div>
+      </article>
 
-      <details class="refs reveal">
-        <summary>References</summary>
-        <ol>
-          <li id="ref-1">Brynjolfsson, E., Li, D. & Raymond, L. (2025). Generative AI at Work. <i>The Quarterly Journal of Economics</i>, 140(2), 889–942. <a href="https://www.nber.org/papers/w31161" target="_blank" rel="noopener">NBER w31161</a></li>
-          <li id="ref-2">Noy, S. & Zhang, W. (2023). Experimental evidence on the productivity effects of generative artificial intelligence. <i>Science</i>, 381(6654), 187–192. <a href="https://www.science.org/doi/10.1126/science.adh2586" target="_blank" rel="noopener">doi:10.1126/science.adh2586</a></li>
-          <li id="ref-3">Dell'Acqua, F. et al. (2023). Navigating the Jagged Technological Frontier. Harvard Business School, Working Paper 24-013. <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4573321" target="_blank" rel="noopener">SSRN 4573321</a></li>
-          <li id="ref-4">Peng, S., Kalliamvakou, E., Cihon, P. & Demirer, M. (2023). The Impact of AI on Developer Productivity: Evidence from GitHub Copilot. <a href="https://arxiv.org/abs/2302.06590" target="_blank" rel="noopener">arXiv:2302.06590</a></li>
-          <li id="ref-5">Becker, J., Rush, N., Barnes, E. & Rein, D. (2025). Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity. METR. <a href="https://arxiv.org/abs/2507.09089" target="_blank" rel="noopener">arXiv:2507.09089</a></li>
-          <li id="ref-6">Anthropic (2025). Anthropic Economic Index report, September 15, 2025. <a href="https://www.anthropic.com/research/anthropic-economic-index-september-2025-report" target="_blank" rel="noopener">Report</a> · <a href="https://huggingface.co/datasets/Anthropic/EconomicIndex" target="_blank" rel="noopener">data</a></li>
-          <li id="ref-7">Anthropic (2025). Estimating AI productivity gains from Claude conversations. <a href="https://www.anthropic.com/research/estimating-productivity-gains" target="_blank" rel="noopener">Report</a></li>
-          <li id="ref-8">Anthropic (2026). Anthropic Economic Index report: Learning curves, March 24, 2026. <a href="https://www.anthropic.com/research/economic-index-march-2026-report" target="_blank" rel="noopener">Report</a></li>
-        </ol>
-      </details>
-    </section>
+      <article class="slide" id="ia-estudios" data-photo="auditorio" data-group="ia">
+        <p class="kicker">AI at work · 1 of 3</p>
+        <h2>What the studies say</h2>
+        <p>Before explaining how I use AI, I look at what randomized experiments have measured. Gains are large on well-scoped tasks and for people with little experience. For experts who already master the task they can disappear.</p>
+        <figure class="card fig">
+          <svg id="fig-exp" viewBox="0 0 760 400" role="img" aria-label="Effect of using generative AI in five controlled experiments."></svg>
+          <figcaption>Sources: <a href="https://arxiv.org/abs/2302.06590" target="_blank" rel="noopener">Peng et al. 2023</a> · <a href="https://www.science.org/doi/10.1126/science.adh2586" target="_blank" rel="noopener">Noy &amp; Zhang 2023, Science</a> · <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4573321" target="_blank" rel="noopener">Dell'Acqua et al. 2023</a> · <a href="https://www.nber.org/papers/w31161" target="_blank" rel="noopener">Brynjolfsson et al. 2025, QJE</a> · <a href="https://arxiv.org/abs/2507.09089" target="_blank" rel="noopener">Becker et al. 2025, METR</a></figcaption>
+        </figure>
+      </article>
 
-    <!-- OFF THE KEYBOARD -->
-    <section id="fuera" class="section section-tint" data-mascot="fuera">
-      <header class="section-head reveal">
-        <p class="kicker">Off the keyboard</p>
-        <h2>What I do when I'm not coding</h2>
-      </header>
-      <div class="life">
-        <div class="life-card life-dogs reveal">
-          <canvas id="dogs" width="320" height="120" aria-label="Pixel drawing of Lula and Maya, two Yorkies"></canvas>
-          <h4>Lula and Maya</h4>
-          <p>I have two Yorkies, and both run in the game up top. They gave me a project: the <b>Yorkie Translator</b>, an app I'm designing to detect barks and estimate whether a dog is calm or aroused, and that says "I'm not sure" when it isn't. Translating barks into sentences is off the table: there's no evidence it can be done.</p>
-        </div>
-        <div class="life-card reveal">
-          <canvas class="life-icon" data-sprite="SHOE" width="48" height="48" aria-hidden="true"></canvas>
-          <h4>Running</h4>
-          <p>I run. That's why the game is a race and the score is in meters.</p>
-        </div>
-        <div class="life-card reveal">
-          <canvas class="life-icon" data-sprite="BOOK" width="48" height="48" aria-hidden="true"></canvas>
-          <h4>Learning</h4>
-          <p>I studied Economics and now Software Engineering because I wanted to build the tools I was using to analyze data.</p>
-        </div>
-        <div class="life-card reveal">
-          <canvas class="life-icon" data-sprite="PAD" width="48" height="48" aria-hidden="true"></canvas>
-          <h4>Gaming</h4>
-          <p>I play video games, which is where my curiosity about Unity and the 3D butterfly house came from.</p>
-        </div>
-      </div>
-    </section>
+      <article class="slide" id="ia-colombia" data-photo="auditorio" data-group="ia">
+        <p class="kicker">AI at work · 2 of 3</p>
+        <h2>Colombia in the Anthropic Economic Index</h2>
+        <p>Using the index's public data, I compared Claude usage per person with income across 114 countries. Colombia has an index of <b id="col-aui">0.82</b>. At its income level the trend predicts <b id="col-pred">0.57</b>, so the country uses the tool <b id="col-ratio">1.46</b> times what you'd expect. This is an association across countries.</p>
+        <figure class="card fig">
+          <svg id="fig-paises" viewBox="0 0 560 330" role="img" aria-label="Scatter of Claude usage per person against GDP per working-age person, 114 countries, with Colombia highlighted."></svg>
+          <figcaption>Data: <a href="https://huggingface.co/datasets/Anthropic/EconomicIndex" target="_blank" rel="noopener">Anthropic Economic Index</a>, August 4 to 11, 2025, countries with at least 200 conversations. Log scales and OLS line. My own calculation.</figcaption>
+        </figure>
+      </article>
 
-    <!-- CONTACT -->
-    <section id="contacto" class="section contact" data-mascot="contacto">
-      <div class="reveal">
+      <article class="slide" id="ia-practica" data-photo="campus" data-group="ia">
+        <p class="kicker">AI at work · 3 of 3</p>
+        <h2>How I use it and how I protect data</h2>
+        <ul class="tools">
+          <li><b>RAG.</b> I applied it in MikhailAI, with local embeddings and thresholds that decide when not to answer.</li>
+          <li><b>Agents.</b> I work with subagents for requirements, architecture, QA and security, and I review what each one delivers before integrating it.</li>
+          <li><b>MCP.</b> In personal projects I connect Claude to the browser, Figma and Google Drive, with permissions I approve action by action.</li>
+          <li><b>Skills.</b> I wrote my own instructions for tasks I repeat, such as my LaTeX CV or UML diagrams.</li>
+        </ul>
+        <div class="policy">
+          <p class="kicker">Data and confidentiality</p>
+          <p>At work I only use the AI tools the company approves and I follow its information security policy. I don't put personal data, client information or proprietary code into external services without authorization. I handle personal data under Colombia's Law 1581 of 2012 and the data protection law that applies in each country, and I honor any confidentiality agreement I sign.</p>
+          <p class="muted">In the CIUMB engine, for example, the ETL pseudonymizes the data and only aggregates reach the AI layer.</p>
+        </div>
+      </article>
+
+      <article class="slide" id="lula-maya" data-photo="lula-maya" data-group="personal">
+        <p class="kicker">Outside work</p>
+        <h2>Lula, Maya and green spaces</h2>
+        <canvas id="dogs" class="dogs" width="360" height="110" aria-label="Lula and Maya drawn in pixel art"></canvas>
+        <p>I have two Yorkies, Lula and Maya. I take them to the park, and they're the reason I started designing the Yorkie Translator, an app that detects barks and estimates whether a dog is calm or aroused. Translating barks into sentences is out of scope because there's no evidence it can be done.</p>
+        <p>I like green spaces. I run when I can, and I prefer places with grass and trees.</p>
+      </article>
+
+      <article class="slide" id="aprender" data-photo="uniandes" data-group="personal">
+        <p class="kicker">Outside work</p>
+        <h2>Learning in and out of the classroom</h2>
+        <p>I studied Economics and then started Software Engineering because I wanted to build the tools I used to analyze data myself.</p>
+        <p>When I can, I go to talks and academic events. The photo is from one of them, at Universidad de los Andes.</p>
+        <p>I also play video games, which is where my curiosity about Unity came from. I used it to build a 3D butterfly house.</p>
+      </article>
+
+      <article class="slide" id="contacto" data-photo="graduacion" data-group="contacto">
         <p class="kicker">Contact</p>
-        <h2>Got a problem with data?</h2>
-        <p class="section-sub">I'm looking for work in data, analytics and backend. Message me on LinkedIn or browse the code on GitHub.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-primary" href="https://www.linkedin.com/in/daniel-chia-data" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="btn btn-ghost" href="https://github.com/dannygetcode" target="_blank" rel="noopener">GitHub</a>
+        <h2>Let's talk</h2>
+        <p class="lead">I'm looking for work in data, analytics and backend development. You can message me on LinkedIn or browse my code on GitHub.</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="https://www.linkedin.com/in/daniel-chia-data" target="_blank" rel="noopener">Message me on LinkedIn</a>
+          <a class="btn" href="https://github.com/dannygetcode" target="_blank" rel="noopener">GitHub</a>
         </div>
-      </div>
-    </section>
-  </main>
+        <p class="muted foot">Daniel Fernando Barragán Chía · Built with HTML, CSS and JavaScript.</p>
+      </article>
+    </main>
 
-  <footer class="footer">
-    <p>Daniel Fernando Barragán Chía · HTML, CSS and JavaScript, no frameworks · Lula and Maya appear with permission.</p>
-  </footer>
+    <footer class="controls">
+      <button type="button" class="nav-btn" id="prev" aria-label="Previous">&#8592;</button>
+      <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+      <span class="count" id="count" aria-live="polite">1 / 12</span>
+      <button type="button" class="nav-btn nav-next" id="next" aria-label="Next">&#8594;</button>
+    </footer>
+  </section>
+</div>
 
-  <div class="buddy" id="buddy">
-    <div class="buddy-bubble" id="buddy-bubble" role="status" aria-live="polite">Hi! I'm Lula.</div>
-    <canvas id="buddy-canvas" width="80" height="56" title="Lula" aria-label="Lula, the site mascot. Click to say hi." role="button" tabindex="0"></canvas>
-  </div>
-
-  <script src="../js/i18n.js?v=5"></script>
-  <script src="../js/sprites.js?v=5"></script>
-  <script src="../js/game.js?v=5"></script>
-  <script src="../js/data-aei.js?v=5"></script>
-  <script src="../js/ia.js?v=5"></script>
-  <script src="../js/main.js?v=5"></script>
+<script src="../js/i18n.js?v=10"></script>
+<script src="../js/sprites.js?v=10"></script>
+<script src="../js/data-aei.js?v=10"></script>
+<script src="../js/ia.js?v=10"></script>
+<script src="../js/main.js?v=10"></script>
 </body>
 </html>

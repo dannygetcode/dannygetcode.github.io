@@ -1,35 +1,35 @@
 # Web personal de Daniel Barragán
 
-Sitio: https://dannygetcode.github.io
+Sitio: https://dannygetcode.github.io (versión en inglés en `/en/`)
 
-Página personal con cuatro proyectos contados como casos de estudio (problema, datos, método, resultado y lo que aprendí), un minijuego en el que Lula y Maya, mis yorkies, salen a trotar, una sección con evidencia sobre IA y productividad, y una mascota que comenta cada sección.
+Página personal en dos paneles: a la izquierda, fotos en carrusel; a la derecha, el contenido en diapositivas. No hay desplazamiento vertical de página: se avanza con las flechas, el teclado, la rueda del ratón o deslizando con el dedo.
 
-## Qué tiene
+## Contenido
 
-- **Minijuego** en canvas: corredor infinito con salto variable, bugs y nubes de PM10 como obstáculos, huesos que suman metros y récord guardado en el navegador.
-- **Calculadora Logit** con los coeficientes reales de la monografía sobre crédito hipotecario (DANE, ECV 2019 y 2024).
-- **Animaciones por caso**: el recorrido de una solicitud en el motor de informes del CIUMB, el promedio móvil de 24 h de PM10 frente a la norma y una conversación del asistente RAG que dice «no sé».
-- **Sección «IA en el trabajo»**: gráficas hechas a mano en SVG con cifras de experimentos publicados (Brynjolfsson et al., Noy y Zhang, Dell'Acqua et al., Peng et al., METR) y del Anthropic Economic Index. Las referencias completas están en la página.
-- **Versión en inglés** en `/en/`.
-- Modo claro y oscuro según el sistema, y respeto por `prefers-reduced-motion`.
+- Portada y cuatro proyectos: crédito hipotecario (con una calculadora Logit que usa los coeficientes de la monografía), motor de informes del CIUMB, vigilancia de PM10 en Sogamoso-Nobsa y el asistente MikhailAI.
+- Tres diapositivas sobre IA en el trabajo: resultados de experimentos publicados, la posición de Colombia en el Anthropic Economic Index y un aviso sobre manejo de datos.
+- Dos diapositivas personales con Lula y Maya en pixel art, y contacto.
 
 ## Datos del Anthropic Economic Index
 
-`js/data-aei.js` sale del archivo `release_2025_09_15/data/output/aei_enriched_claude_ai_2025-08-04_to_2025-08-11.csv` del dataset [Anthropic/EconomicIndex](https://huggingface.co/datasets/Anthropic/EconomicIndex) (Claude.ai Free y Pro, 4 al 11 de agosto de 2025). Para la dispersión se usan los países con al menos 200 conversaciones (114) y una regresión MCO de log(índice de uso) sobre log(PIB por persona en edad de trabajar): pendiente 0,69, r = 0,84.
+`js/data-aei.js` sale del archivo `release_2025_09_15/data/output/aei_enriched_claude_ai_2025-08-04_to_2025-08-11.csv` del dataset [Anthropic/EconomicIndex](https://huggingface.co/datasets/Anthropic/EconomicIndex) (Claude.ai Free y Pro, 4 al 11 de agosto de 2025). La dispersión usa los 114 países con al menos 200 conversaciones y una regresión MCO de log(índice de uso) sobre log(PIB por persona en edad de trabajar): pendiente 0,69, r = 0,84.
+
+## Fotos
+
+Las fotos de `assets/img/` se redimensionaron y se guardaron sin metadatos EXIF.
 
 ## Estructura
 
 ```
-index.html        contenido
+index.html        contenido en español
+en/index.html     contenido en inglés
 css/styles.css    estilos
-en/index.html     versión en inglés
 js/i18n.js        idioma de la página
-js/sprites.js     sprites en pixel art (Lula, Maya, bugs, iconos)
-js/game.js        minijuego
+js/sprites.js     sprites en pixel art de Lula y Maya
 js/data-aei.js    datos del Anthropic Economic Index
 js/ia.js          gráficas de la sección de IA
-js/main.js        widgets, apariciones y mascota
-assets/           favicon
+js/main.js        carrusel, fotos y widgets
+assets/           favicon y fotos
 ```
 
 Sin frameworks ni build. Para verlo en local:
