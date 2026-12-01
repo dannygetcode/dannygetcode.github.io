@@ -15,8 +15,8 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/styles.css?v=10">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css?v=12">
 </head>
 <body>
 <div class="app">
@@ -49,8 +49,8 @@
 
       <article class="slide" id="inicio" data-photo="graduacion" data-group="inicio">
         <p class="kicker">Economist · Software Engineering · Data</p>
-        <h1>Hi, I'm Daniel.</h1>
-        <p class="lead">I'm an economist from UPTC and I study Software Engineering at Universidad Manuela Beltrán. I build complete data systems: the database, the ETL, the statistical model and the screen where someone makes a decision with the result.</p>
+        <h1>An economist who builds data systems</h1>
+        <p class="lead">I'm Daniel Barragán, an economist from UPTC, and I study Software Engineering at Universidad Manuela Beltrán. I build complete data systems: the database, the ETL, the statistical model and the screen where someone makes a decision with the result.</p>
         <p>I like problems with real data, such as access to home loans or air quality in Boyacá. The next slides cover four projects and how I use AI at work.</p>
         <dl class="facts">
           <div><dt>701</dt><dd>automated tests in the CIUMB report engine</dd></div>
@@ -125,7 +125,7 @@
         <p>I work with 1.8 million rows of IDEAM open data from 2020 to 2024 and five Corpoboyacá stations. While profiling them I found a mobile station with coordinates in Tunja and excluded it before modeling. The system will have seven services with OpenAPI contracts and a 24-hour forecast with a prediction interval.</p>
         <figure class="card mini-fig">
           <svg id="pm10-svg" viewBox="0 0 520 190" role="img" aria-label="Illustrative PM10 series: hourly readings and 24-hour moving average against the 75 microgram per cubic meter limit."></svg>
-          <figcaption>Illustrative series: hourly reading (gray), 24 h moving average (green) and 75 µg/m³ daily limit (red).</figcaption>
+          <figcaption>Illustrative series: hourly reading (gray), 24 h moving average (black) and 75 µg/m³ daily limit (red).</figcaption>
         </figure>
         <p class="links"><a href="https://github.com/dannygetcode/Trabajo_de_Grado_Vigilancia_PM10_Sogamoso_Nobsa" target="_blank" rel="noopener">Repository</a></p>
       </article>
@@ -216,18 +216,18 @@
     </main>
 
     <footer class="controls">
-      <button type="button" class="nav-btn" id="prev" aria-label="Previous">&#8592;</button>
-      <div class="progress" aria-hidden="true"><span id="bar"></span></div>
-      <span class="count" id="count" aria-live="polite">1 / 12</span>
-      <button type="button" class="nav-btn nav-next" id="next" aria-label="Next">&#8594;</button>
+      <button type="button" class="step step-prev" id="prev"><span class="step-dir">&#8592; Previous</span></button>
+      <div class="ticks" id="ticks" aria-hidden="true"></div>
+      <span class="count" id="count" aria-live="polite">01 / 12</span>
+      <button type="button" class="step step-next" id="next"><span class="step-dir">Next &#8594;</span><span class="step-title" id="next-title"></span></button>
     </footer>
   </section>
 </div>
 
-<script src="../js/i18n.js?v=10"></script>
-<script src="../js/sprites.js?v=10"></script>
-<script src="../js/data-aei.js?v=10"></script>
-<script src="../js/ia.js?v=10"></script>
-<script src="../js/main.js?v=10"></script>
+<script src="../js/i18n.js?v=12"></script>
+<script src="../js/sprites.js?v=12"></script>
+<script src="../js/data-aei.js?v=12"></script>
+<script src="../js/ia.js?v=12"></script>
+<script src="../js/main.js?v=12"></script>
 </body>
 </html>

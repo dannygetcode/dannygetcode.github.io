@@ -50,7 +50,12 @@
   // ---------- Diapositivas ----------
   const box = $("#slides");
   const slides = $$(".slide"), N = slides.length;
-  const bar = $("#bar"), count = $("#count"), prev = $("#prev"), next = $("#next");
+  const count = $("#count"), prev = $("#prev"), next = $("#next"), nextTitle = $("#next-title");
+  const ticksBox = $("#ticks");
+  slides.forEach(() => ticksBox.appendChild(document.createElement("i")));
+  const ticks = $$("i", ticksBox);
+  const pad = n => String(n).padStart(2, "0");
+  const titleOf = s => (s.querySelector("h1, h2") || {}).textContent || "";
   const tabs = $$(".tabs a");
   const entered = new Set();
   let current = -1;
@@ -71,8 +76,9 @@
     box.scrollLeft = 0;   // el salto del ancla (#id) puede desplazar el contenedor
     showPhoto(PHOTOS.findIndex(p => p.k === s.dataset.photo));
     tabs.forEach(a => a.classList.toggle("on", a.dataset.group === s.dataset.group));
-    bar.style.width = ((i + 1) / N * 100) + "%";
-    count.textContent = `${i + 1} / ${N}`;
+    ticks.forEach((k, j) => { k.classList.toggle("done", j < i); k.classList.toggle("on", j === i); });
+    count.textContent = `${pad(i + 1)} / ${pad(N)}`;
+    nextTitle.textContent = i < N - 1 ? titleOf(slides[i + 1]) : "";
     prev.disabled = i === 0;
     next.disabled = i === N - 1;
     if (push) history.replaceState(null, "", "#" + s.id);
@@ -255,7 +261,7 @@
     ctx.fillStyle = "#1f6b4e";
     for (let gx = 6; gx < dogsCanvas.width; gx += 22) { ctx.fillRect(gx, 94, 3, 6); ctx.fillRect(gx + 4, 96, 3, 4); }
     // Lula: manto dorado claro. Maya: negro y fuego, con arnés naranja.
-    const lula = palette({ R: "#1f6b4e", G: "#c08a4e", B: "#c9a46a", b: "#dcc08f", K: "#1d1d1b", P: "#e58a8a" });
+    const lula = palette({ R: "#a8741a", G: "#c08a4e", B: "#c9a46a", b: "#dcc08f", K: "#1d1d1b", P: "#e58a8a" });
     const maya = palette({ R: "#e8632b", G: "#b07a45", B: "#2e3540", b: "#4a5361", K: "#111", P: "#e58a8a" });
     let a = S.LULA_STAND, b = S.LULA_STAND;
     if (!reduced) {
@@ -266,7 +272,7 @@
     }
     draw(ctx, a, 40, 44, 4, lula);
     draw(ctx, b, 240, 44, 4, maya, true);
-    ctx.font = "500 12px JetBrains Mono, monospace";
+    ctx.font = "500 12px IBM Plex Mono, monospace";
     ctx.fillStyle = "#4b5563";
     ctx.fillText("Lula", 70, 34);
     ctx.fillText("Maya", 266, 34);
